@@ -50,11 +50,51 @@ export default function AboutPage() {
   return (
     <div className="subpage about-page">
       <PageHeader
+        variant="about"
         badge="About SHREE RaSo RATNA"
         title="Empowering Operations with"
         highlight="Reliable Workforce Support"
         subtitle="A registered MSME Micro Enterprise dedicated to delivering practical manpower sourcing, dependable coordination, and transparent staffing engagements across Bihar & Jharkhand."
         breadcrumbs={[{ label: 'About Us' }]}
+        actions={
+          <Link to="/contact" className="ph-btn-primary">
+            <span>Connect With Leadership</span>
+            <Icon icon="lucide:arrow-right" width={16} />
+          </Link>
+        }
+        visual={
+          <div className="ph-panel-card">
+            <div className="ph-crest-top">
+              <img
+                src="/images/logo.png"
+                alt="SHREE RaSo RATNA Circular Emblem"
+                className="ph-crest-logo"
+              />
+              <div>
+                <div className="ph-crest-name">SHREE RaSo RATNA</div>
+                <span className="ph-crest-reg">UDYAM-JH20-0143778</span>
+              </div>
+            </div>
+            <div className="ph-crest-meta">
+              <div className="ph-crest-stat">
+                <span>Classification</span>
+                <strong>Micro Enterprise (MSME)</strong>
+              </div>
+              <div className="ph-crest-stat">
+                <span>Registered Base</span>
+                <strong>Ranchi, Jharkhand</strong>
+              </div>
+              <div className="ph-crest-stat">
+                <span>Expansion Market</span>
+                <strong>Patna, Bihar</strong>
+              </div>
+              <div className="ph-crest-stat">
+                <span>Core Focus</span>
+                <strong>Staffing & Coordination</strong>
+              </div>
+            </div>
+          </div>
+        }
       />
 
       {/* Overview & Credentials Section */}

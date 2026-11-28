@@ -62,11 +62,63 @@ export default function ContactPage() {
   return (
     <div className="subpage contact-page">
       <PageHeader
+        variant="contact"
         badge="Direct Operations Desk"
         title="Discuss Your Manpower"
         highlight="& Staffing Requirements"
         subtitle="Connect directly with our operational desk in Ranchi and Patna. We are ready to evaluate your headcount, shift rosters, and deployment schedules."
         breadcrumbs={[{ label: 'Contact' }]}
+        visual={
+          <div className="ph-panel-card ph-contact-desk">
+            <div className="ph-desk-status">
+              <span className="ph-desk-pulse" />
+              <span>Mon–Sat · 8:00 AM – 8:00 PM · Ranchi & Patna Desk</span>
+            </div>
+
+            <a href="tel:+919870418329" className="ph-desk-link">
+              <div className="ph-desk-link__left">
+                <div className="ph-desk-link__icon">
+                  <Icon icon="lucide:phone" width={18} />
+                </div>
+                <div>
+                  <span>Call Coordination Desk</span>
+                  <strong>+91-9870418329</strong>
+                </div>
+              </div>
+              <Icon icon="lucide:arrow-up-right" width={16} color="#9bde4a" />
+            </a>
+
+            <button
+              type="button"
+              onClick={handleWhatsAppDirect}
+              className="ph-desk-link"
+            >
+              <div className="ph-desk-link__left">
+                <div className="ph-desk-link__icon ph-desk-link__icon--wa">
+                  <Icon icon="mdi:whatsapp" width={20} />
+                </div>
+                <div style={{ textAlign: 'left' }}>
+                  <span>WhatsApp Quick Connect</span>
+                  <strong>Message on +91-9870418329</strong>
+                </div>
+              </div>
+              <Icon icon="lucide:arrow-up-right" width={16} color="#25D366" />
+            </button>
+
+            <a href="mailto:Shreerasoratna@gmail.com" className="ph-desk-link">
+              <div className="ph-desk-link__left">
+                <div className="ph-desk-link__icon">
+                  <Icon icon="lucide:mail" width={18} />
+                </div>
+                <div>
+                  <span>Official Email / RFPs</span>
+                  <strong>Shreerasoratna@gmail.com</strong>
+                </div>
+              </div>
+              <Icon icon="lucide:arrow-up-right" width={16} color="#9bde4a" />
+            </a>
+          </div>
+        }
       />
 
       <section className="subpage-section">

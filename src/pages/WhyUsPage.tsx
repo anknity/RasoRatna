@@ -125,11 +125,42 @@ export default function WhyUsPage() {
   return (
     <div className="subpage why-us-page">
       <PageHeader
+        variant="why-us"
         badge="Why Partner With Us"
         title="Why Organisations Choose"
         highlight="SHREE RaSo RATNA"
         subtitle="Transparent terms, flexible sourcing, single-point coordination, and a dedicated focus on serving Bihar & Jharkhand enterprises."
         breadcrumbs={[{ label: 'Why Us' }]}
+        actions={
+          <Link to="/contact" className="ph-btn-primary">
+            <span>Start a Staffing Discussion</span>
+            <Icon icon="lucide:arrow-right" width={16} />
+          </Link>
+        }
+        visual={
+          <div className="ph-sla-grid">
+            <div className="ph-sla-card">
+              <div className="ph-sla-val">100%</div>
+              <div className="ph-sla-label">Written Terms</div>
+              <div className="ph-sla-sub">Scope, rates & payment agreed upfront</div>
+            </div>
+            <div className="ph-sla-card">
+              <div className="ph-sla-val">1 SPOC</div>
+              <div className="ph-sla-label">Direct Coordinator</div>
+              <div className="ph-sla-sub">Single point for rosters & daily checks</div>
+            </div>
+            <div className="ph-sla-card">
+              <div className="ph-sla-val">24–48h</div>
+              <div className="ph-sla-label">Standby Backfill</div>
+              <div className="ph-sla-sub">Prompt replacement from standby pool</div>
+            </div>
+            <div className="ph-sla-card">
+              <div className="ph-sla-val">MSME</div>
+              <div className="ph-sla-label">Verified Entity</div>
+              <div className="ph-sla-sub">Udyam Reg: UDYAM-JH20-0143778</div>
+            </div>
+          </div>
+        }
       />
 
       {/* 4 Core Value Propositions */}

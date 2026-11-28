@@ -123,11 +123,64 @@ export default function SectorsPage() {
   return (
     <div className="subpage sectors-page">
       <PageHeader
+        variant="sectors"
         badge="Industry Sectors"
         title="Sectors We Serve Across"
         highlight="Bihar & Jharkhand"
         subtitle="Tailored manpower sourcing and workforce management solutions supporting key economic sectors across hospitals, corporate hubs, supply chains, and industrial facilities."
         breadcrumbs={[{ label: 'Sectors' }]}
+        actions={
+          <Link to="/contact" className="ph-btn-primary">
+            <span>Discuss Sector Staffing</span>
+            <Icon icon="lucide:arrow-right" width={16} />
+          </Link>
+        }
+        visual={
+          <div className="ph-panel-card">
+            <div className="ph-panel-head">
+              <span className="ph-panel-title">8 Key Industry Verticals</span>
+              <span className="ph-panel-pill">Shift-Ready</span>
+            </div>
+            <div className="ph-sectors-grid">
+              <div className="ph-sector-chip">
+                <Icon icon="mdi:hospital-building" width={17} className="ph-sector-chip-icon" />
+                <span>Healthcare & Hospitals</span>
+              </div>
+              <div className="ph-sector-chip">
+                <Icon icon="mdi:office-building" width={17} className="ph-sector-chip-icon" />
+                <span>Corporate & IT/ITES</span>
+              </div>
+              <div className="ph-sector-chip">
+                <Icon icon="mdi:warehouse" width={17} className="ph-sector-chip-icon" />
+                <span>Logistics & Warehousing</span>
+              </div>
+              <div className="ph-sector-chip">
+                <Icon icon="mdi:factory" width={17} className="ph-sector-chip-icon" />
+                <span>Manufacturing Units</span>
+              </div>
+              <div className="ph-sector-chip">
+                <Icon icon="mdi:store" width={17} className="ph-sector-chip-icon" />
+                <span>Retail & E-commerce</span>
+              </div>
+              <div className="ph-sector-chip">
+                <Icon icon="mdi:school" width={17} className="ph-sector-chip-icon" />
+                <span>Education & Campuses</span>
+              </div>
+              <div className="ph-sector-chip">
+                <Icon icon="mdi:hard-hat" width={17} className="ph-sector-chip-icon" />
+                <span>Construction Sites</span>
+              </div>
+              <div className="ph-sector-chip">
+                <Icon icon="mdi:cog-outline" width={17} className="ph-sector-chip-icon" />
+                <span>FM Partners</span>
+              </div>
+            </div>
+            <div className="ph-region-strip">
+              <span>Operational Coverage</span>
+              <span>Ranchi (HQ) · Patna & Industrial Belts</span>
+            </div>
+          </div>
+        }
       />
 
       {/* Sectors Grid */}

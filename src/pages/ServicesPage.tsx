@@ -9,11 +9,62 @@ export default function ServicesPage() {
   return (
     <div className="subpage services-page">
       <PageHeader
+        variant="services"
         badge="Workforce Solutions & Staffing Services"
         title="Professional Manpower"
         highlight="& Workforce Solutions"
         subtitle="From contingent and permanent staffing to managed on-site coordination, skill screening, and compliance-ready operational support across Bihar & Jharkhand."
         breadcrumbs={[{ label: 'Services' }]}
+        actions={
+          <>
+            <Link to="/contact" className="ph-btn-primary">
+              <span>Request Staffing Quote</span>
+              <Icon icon="lucide:arrow-right" width={16} />
+            </Link>
+            <a href="tel:+919870418329" className="ph-btn-ghost">
+              <Icon icon="lucide:phone" width={16} />
+              <span>+91-9870418329</span>
+            </a>
+          </>
+        }
+        visual={
+          <div className="ph-panel-card">
+            <div className="ph-panel-head">
+              <span className="ph-panel-title">Workforce Solutions Portfolio</span>
+              <span className="ph-panel-pill">6 Models · 6 Divisions</span>
+            </div>
+            <div className="ph-index-list">
+              <div className="ph-index-item">
+                <span className="ph-index-num">01</span>
+                <div>
+                  <strong>Contingent & Flexible Staffing</strong>
+                  <span>Seasonal, shift-based & contract-to-hire support</span>
+                </div>
+              </div>
+              <div className="ph-index-item">
+                <span className="ph-index-num">02</span>
+                <div>
+                  <strong>Permanent & Direct Recruitment</strong>
+                  <span>Role profiling, screening & local placement</span>
+                </div>
+              </div>
+              <div className="ph-index-item">
+                <span className="ph-index-num">03</span>
+                <div>
+                  <strong>Managed Site Coordination</strong>
+                  <span>Single SPOC, muster checks & standby relief</span>
+                </div>
+              </div>
+              <div className="ph-index-item">
+                <span className="ph-index-num">04</span>
+                <div>
+                  <strong>Onboarding, Safety & Compliance</strong>
+                  <span>PPE orientation & transparent statutory clarity</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
       />
 
       {/* Core Workforce Solutions Suite (ManpowerGroup-Aligned Capabilities) */}
