@@ -94,27 +94,26 @@
 .brand-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
-.brand-logo__mark {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.mark-circle {
-  width: 14px;
-  height: 14px;
-  background-color: #9bde4a;
+.brand-logo__img {
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+  transition: transform 0.25s ease, width 0.25s ease, height 0.25s ease;
 }
 
-.mark-bar {
-  width: 4px;
-  height: 18px;
-  background-color: #2d6a4f;
-  border-radius: 2px;
+.navbar-wrapper--scrolled .brand-logo__img {
+  width: 42px;
+  height: 42px;
+}
+
+.brand-logo:hover .brand-logo__img {
+  transform: scale(1.05);
 }
 
 .brand-logo__titles {
@@ -276,6 +275,11 @@
     border-bottom: 1px solid rgba(155, 222, 74, 0.2) !important;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
     padding: 12px 0;
+  }
+
+  .brand-logo__img {
+    width: 38px;
+    height: 38px;
   }
 
   .brand-name {

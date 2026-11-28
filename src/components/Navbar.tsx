@@ -65,12 +65,13 @@ export default function Navbar() {
       {/* Main Navigation Bar */}
       <nav className="main-nav">
         <div className="container main-nav__inner">
-          {/* Logo with double-capsule icon */}
+          {/* Official Circular Brand Logo */}
           <Link to="/" className="brand-logo" onClick={() => setMobileOpen(false)}>
-            <div className="brand-logo__mark">
-              <span className="mark-circle" />
-              <span className="mark-bar" />
-            </div>
+            <img
+              src="/images/logo.png"
+              alt="SHREE RaSo RATNA Logo"
+              className="brand-logo__img"
+            />
             <div className="brand-logo__titles">
               <span className="brand-name">SHREE RaSo RATNA</span>
               <span className="brand-sub">Manpower & Workforce</span>

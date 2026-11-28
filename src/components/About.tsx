@@ -118,10 +118,10 @@ export default function About() {
             transition={{ duration: 0.7, delay: 0.3 }}
           >
             <p className="about__lead">
-              SHREE RaSo RATNA is a Micro Enterprise registered under the Ministry of MSME, Government of India (UDYAM-JH20-0143778). We aim to support organizations with manpower sourcing, staffing coordination and workforce support for day-to-day operations.
+              SHREE RaSo RATNA is a Micro Enterprise registered under the Ministry of MSME, Government of India (UDYAM-JH20-0143778). We deliver contingent & permanent staffing, structured candidate screening, and on-ground workforce coordination for day-to-day operations.
             </p>
             <p className="about__subtext">
-              We are actively seeking opportunities to serve clients in Patna, Bihar, while our registered operational base is in Ranchi, Jharkhand. Our goal is to build long-term service relationships through clear communication and agreed service standards.
+              Headquartered in Ranchi, Jharkhand and actively serving & seeking enterprise and facility-management partnerships in Patna, Bihar, we focus on pre-deployment orientation, muster-verified attendance tracking, and transparent written terms.
             </p>
 
             {/* Slider / Progress Bars with Circular Handles */}

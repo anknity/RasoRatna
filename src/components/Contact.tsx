@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Icon } from '@iconify/react'
+import { serviceOptionsList } from '../data/workforceData'
 import './Contact.css'
 
 export default function Contact() {
@@ -131,14 +132,12 @@ export default function Contact() {
                 <div className="contact__form-group">
                   <label>Service Required</label>
                   <select name="service" value={form.service} onChange={handleChange}>
-                    <option value="">Select a service</option>
-                    <option>Housekeeping & Sanitation</option>
-                    <option>Non-Clinical Hospital Support</option>
-                    <option>Office & Administrative Support</option>
-                    <option>Warehouse, Packing & Logistics</option>
-                    <option>General Helpers & Site Support</option>
-                    <option>Requirement-Based Staffing</option>
-                    <option>Other</option>
+                    <option value="">Select a workforce solution or service</option>
+                    {serviceOptionsList.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>

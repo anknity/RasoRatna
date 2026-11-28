@@ -94,8 +94,15 @@ export default function AboutPage() {
               {/* Verified Details Card */}
               <div className="msme-verification-card">
                 <div className="msme-card-header">
-                  <Icon icon="mdi:certificate-outline" width={24} color="#9bde4a" />
-                  <h4>Official Enterprise Registration Profile</h4>
+                  <img
+                    src="/images/logo.png"
+                    alt="SHREE RaSo RATNA Emblem"
+                    className="msme-card-logo"
+                  />
+                  <div>
+                    <h4>Official Enterprise Registration Profile</h4>
+                    <span className="msme-card-sub">Govt. of India MSME · Verified Micro Enterprise</span>
+                  </div>
                 </div>
                 <div className="msme-card-grid">
                   <div className="msme-item">

@@ -68,6 +68,147 @@
   transform: translateY(-2px);
 }
 
+/* 6-Card Workforce Solutions Suite Grid */
+.solutions-suite-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 64px;
+}
+
+.solution-pillar-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(155, 222, 74, 0.16);
+  border-radius: 20px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+}
+
+.solution-pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(155, 222, 74, 0.5);
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.solution-pillar-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.solution-pillar-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(155, 222, 74, 0.14);
+  border: 1px solid rgba(155, 222, 74, 0.3);
+  color: #9bde4a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.solution-pillar-card__badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9bde4a;
+  background: rgba(155, 222, 74, 0.1);
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+
+.solution-pillar-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.solution-pillar-card__desc {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.solution-pillar-card__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.solution-pillar-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.45;
+}
+
+.solution-check {
+  color: #9bde4a;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Subheading for On-Ground Deployment Divisions */
+.services__divisions-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(155, 222, 74, 0.14);
+}
+
+.divisions-eyebrow {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #9bde4a;
+  margin-bottom: 6px;
+}
+
+.divisions-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.divisions-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #9bde4a;
+  transition: gap 0.2s ease, opacity 0.2s ease;
+}
+
+.divisions-link:hover {
+  gap: 10px;
+  opacity: 0.9;
+}
+
 /* 3 Cards Grid */
 .services__cards-grid {
   display: grid;
@@ -192,6 +333,11 @@
   .services {
     padding: 70px 0 80px;
   }
+  .solutions-suite-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 48px;
+  }
   .services__cards-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
@@ -204,6 +350,11 @@
 @media (max-width: 640px) {
   .services {
     padding: 50px 0 60px;
+  }
+  .solutions-suite-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 36px;
   }
   .services__header {
     flex-direction: column;

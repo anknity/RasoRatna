@@ -56,7 +56,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            Rapid, reliable manpower sourcing, staffing coordination, and on-ground workforce support for hospitals, corporate offices, warehouses, and industrial facilities across Bihar & Jharkhand.
+            End-to-end workforce solutions — contingent & permanent staffing, candidate screening, managed on-site coordination, and operational support for hospitals, offices, warehouses, and industrial facilities across Bihar & Jharkhand.
           </motion.p>
 
           {/* Two Sleek Full-Width Action Buttons (Exact Reference Match) */}

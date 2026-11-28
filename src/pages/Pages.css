@@ -19,6 +19,11 @@
   box-sizing: border-box;
 }
 
+.subpage-section--soft {
+  background-color: #f4f8f5;
+  border-bottom: 1px solid rgba(45, 106, 79, 0.08);
+}
+
 .subpage-section--dark {
   background-color: #0b1a11;
   color: #ffffff;
@@ -48,6 +53,95 @@
 }
 
 /* ================= 1. SERVICES PAGE DETAILED STYLES ================= */
+
+.solutions-models-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.solution-model-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(18, 44, 30, 0.1);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 8px 26px rgba(13, 31, 23, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solution-model-card:hover {
+  transform: translateY(-4px);
+  border-color: #9bde4a;
+  box-shadow: 0 14px 36px rgba(18, 44, 30, 0.1);
+}
+
+.solution-model-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.solution-model-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: #122c1e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.solution-model-card__badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1e4d35;
+  background-color: rgba(155, 222, 74, 0.22);
+  padding: 4px 11px;
+  border-radius: 50px;
+}
+
+.solution-model-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0b1a11;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.solution-model-card__desc {
+  font-size: 0.9rem;
+  color: #405948;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.solution-model-card__points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(18, 44, 30, 0.08);
+}
+
+.solution-model-card__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #122c1e;
+  line-height: 1.45;
+}
 
 .services-detailed-list {
   display: flex;
@@ -243,18 +337,23 @@
   box-shadow: 0 6px 18px rgba(18, 44, 30, 0.25);
 }
 
-/* 3-Step Methodology Grid */
+/* 3-Step / 4-Stage Methodology Grid */
 .methodology-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
 }
 
+.methodology-grid--four {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
 .methodology-card {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(155, 222, 74, 0.2);
   border-radius: 20px;
-  padding: 36px 28px;
+  padding: 32px 24px;
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
@@ -264,12 +363,30 @@
   background: rgba(255, 255, 255, 0.06);
 }
 
+.methodology-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
 .methodology-num {
   font-family: var(--font-heading);
-  font-size: 2.2rem;
+  font-size: 2rem;
   font-weight: 900;
   color: #9bde4a;
-  margin-bottom: 14px;
+  line-height: 1;
+}
+
+.methodology-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(155, 222, 74, 0.12);
+  border: 1px solid rgba(155, 222, 74, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .methodology-title {
@@ -542,10 +659,26 @@
 .msme-card-header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   margin-bottom: 18px;
-  padding-bottom: 12px;
+  padding-bottom: 14px;
   border-bottom: 1px solid rgba(45, 106, 79, 0.15);
+}
+
+.msme-card-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.msme-card-sub {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #2d6a4f;
+  margin-top: 2px;
 }
 
 .msme-card-header h4 {
@@ -1511,9 +1644,13 @@
     grid-template-columns: 1fr;
     gap: 48px;
   }
-  .methodology-grid, .pillars-grid {
+  .methodology-grid, .pillars-grid, .solutions-models-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+  .methodology-grid--four {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
   }
   .cta-banner-box {
     grid-template-columns: 1fr;
@@ -1525,6 +1662,9 @@
 }
 
 @media (max-width: 680px) {
+  .methodology-grid--four {
+    grid-template-columns: 1fr;
+  }
   .subpage-section {
     padding: 55px 0;
   }

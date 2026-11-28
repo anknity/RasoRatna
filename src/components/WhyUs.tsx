@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Icon } from '@iconify/react'
+import { deliveryStages } from '../data/workforceData'
 import './WhyUs.css'
 
 const reasons = [
@@ -57,16 +58,12 @@ export default function WhyUs() {
           </div>
 
           <div className="why-us__process">
-            {[
-              { n: '01', t: 'Discuss Requirements', d: 'Roles, headcount, shift pattern and deployment timeline confirmed before we agree.' },
-              { n: '02', t: 'Coordinate & Source', d: 'Candidate sourcing, attendance follow-up and ongoing client communication.' },
-              { n: '03', t: 'Transparent Deployment', d: 'Commercial terms, responsibilities and payment schedule in writing before work starts.' },
-            ].map((step) => (
-              <div key={step.n} className="why-us__step">
-                <div className="why-us__step-num">{step.n}</div>
+            {deliveryStages.map((step) => (
+              <div key={step.step} className="why-us__step">
+                <div className="why-us__step-num">{step.step}</div>
                 <div>
-                  <div className="why-us__step-title">{step.t}</div>
-                  <div className="why-us__step-desc">{step.d}</div>
+                  <div className="why-us__step-title">{step.title}</div>
+                  <div className="why-us__step-desc">{step.desc}</div>
                 </div>
               </div>
             ))}

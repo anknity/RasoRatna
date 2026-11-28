@@ -2,6 +2,10 @@ import { Icon } from '@iconify/react'
 import './Ticker.css'
 
 const tickerItems = [
+  'Contingent & Temporary Staffing',
+  'Permanent & Direct Recruitment',
+  'Managed Workforce Coordination',
+  'Onboarding & Compliance Support',
   'Healthcare & Hospitals',
   'Corporate Offices & IT Workplaces',
   'Logistics & Warehousing Helpers',
@@ -9,7 +13,7 @@ const tickerItems = [
   'Retail & E-commerce Operations',
   'Industrial & Factory Floor Support',
   'Educational Institutions Facilities',
-  'Construction & Site Helpers',
+  'Facility Management Subcontracting',
 ]
 
 const loopItems = [...tickerItems, ...tickerItems, ...tickerItems]

@@ -2,120 +2,88 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Icon } from '@iconify/react'
 import PageHeader from './PageHeader'
+import { workforceSolutions, onGroundServices, deliveryStages } from '../data/workforceData'
 import './Pages.css'
-
-const servicesData = [
-  {
-    id: '01',
-    title: 'Housekeeping & Sanitation Support',
-    category: 'Commercial & Healthcare Facilities',
-    img: '/images/service-housekeeping.jpg',
-    lead: 'Maintaining clean, safe, and welcoming working environments for corporate workplaces, hospitals, and commercial establishments.',
-    details: [
-      'Daily scheduled cleaning and surface sanitisation for corporate offices, banks, and commercial premises.',
-      'Hospital infection-control sanitisation, OPD waiting area cleaning, and ward housekeeping support.',
-      'Common area maintenance including lobbies, corridors, glass partitions, and cafeteria areas.',
-      'Restroom hygiene maintenance with continuous inspection and supply replenishment.',
-      'Trained in the use of industrial cleaning equipment, eco-friendly chemicals, and protective equipment.',
-    ],
-    roles: ['Floor Cleaners', 'Sanitation Stewards', 'Waste Handlers', 'Facility Helpers'],
-  },
-  {
-    id: '02',
-    title: 'Non-Clinical Hospital Support',
-    category: 'Healthcare & Nursing Homes',
-    img: '/images/sector-healthcare.jpg',
-    lead: 'Dedicated non-clinical attendants providing essential ward assistance, patient mobility support, and hospital operational coordination.',
-    details: [
-      'Ward support attendants assisting nursing staff with routine non-medical patient needs.',
-      'Safe patient transfer and escort support across OPD, triage, diagnostics, and wards.',
-      'Stretcher, wheelchair, and emergency triage transfer handling with care and respect.',
-      'Dietary meal tray distribution and pantry delivery to inpatient rooms.',
-      'Linen collection, fresh bedsheet changing assistance, and utility disposal.',
-    ],
-    roles: ['Ward Attendants', 'Patient Escorts', 'Pantry Staff', 'Stretcher Handlers'],
-  },
-  {
-    id: '03',
-    title: 'Corporate Office & Administrative Support',
-    category: 'IT/ITES & Corporate Workplaces',
-    img: '/images/sector-office.jpg',
-    lead: 'Punctual and courteous support personnel keeping corporate headquarters, branches, and institutions running smoothly.',
-    details: [
-      'Pantry and cafeteria assistants managing executive refreshments, tea/coffee service, and pantry hygiene.',
-      'Office assistants managing internal mail, documents, file movement, and courier dispatch.',
-      'Meeting room and conference setup including stationery stocking and refreshment prep.',
-      'Photocopying, basic scanning, shredding, and record archiving assistance.',
-      'Well-groomed, courteous staff trained in professional office etiquette.',
-    ],
-    roles: ['Office Boys', 'Pantry Stewards', 'Document Runners', 'Front Desk Aides'],
-  },
-  {
-    id: '04',
-    title: 'Warehouse, Packing & Logistics Helpers',
-    category: 'E-commerce, Retail & FMCG',
-    img: '/images/sector-warehouse.jpg',
-    lead: 'Energetic, shift-ready workforce powering fast-paced supply chain, sorting, packing, and distribution operations.',
-    details: [
-      'Inbound and outbound loading and unloading of transport trucks and shipping containers.',
-      'Pick, pack, and label operations for retail stores and fast-growing e-commerce fulfillment hubs.',
-      'Barcode scanning, inventory stacking, bin allocation, and pallet movement support.',
-      'Dispatch staging and last-mile vehicle loading for scheduled deliveries.',
-      'Flexible deployment scaling up rapidly during festive or seasonal peak sales demand.',
-    ],
-    roles: ['Loading Helpers', 'Pick & Pack Staff', 'Sorter Aides', 'Inventory Helpers'],
-  },
-  {
-    id: '05',
-    title: 'General Helpers & Manufacturing Site Support',
-    category: 'Industrial Plants & Construction',
-    img: '/images/sector-manufacturing.jpg',
-    lead: 'Reliable helpers adhering strictly to safety regulations, PPE protocols, and plant-floor operational schedules.',
-    details: [
-      'Shop-floor assistance for machine operators, material feeding, and part staging.',
-      'Finished goods packaging, strapping, boxing, and dispatch preparation.',
-      'General industrial housekeeping, chip/scrap clearance, and spill cleanup.',
-      'Civil construction site helper tasks: brick movement, mortar assistance, and cleanup.',
-      'Strict adherence to industrial PPE (helmets, safety shoes, hi-vis jackets, and masks).',
-    ],
-    roles: ['Plant Helpers', 'Machine Aides', 'Material Handlers', 'Site Cleanup Crew'],
-  },
-]
-
-const steps = [
-  {
-    step: '01',
-    title: 'Requirement-Based Staffing',
-    desc: 'We discuss your specific roles, headcount requirements, shift patterns (day/night/rotational), and deployment timelines before confirming any engagement.',
-  },
-  {
-    step: '02',
-    title: 'Practical Coordination',
-    desc: 'Our dedicated coordinator oversees candidate screening, identity verification, onboarding briefings, attendance follow-up, and direct communication with your site manager.',
-  },
-  {
-    step: '03',
-    title: 'Transparent Engagement',
-    desc: 'We agree on written scope, commercial terms, compliance standards, responsibilities, and payment schedules upfront — zero hidden conditions.',
-  },
-]
 
 export default function ServicesPage() {
   return (
     <div className="subpage services-page">
       <PageHeader
-        badge="Our Core Capabilities"
-        title="Professional Workforce"
-        highlight="& Staffing Solutions"
-        subtitle="Comprehensive manpower supply, reliable staffing coordination, and on-ground workforce support for hospitals, corporate offices, warehouses, and industrial facilities across Bihar & Jharkhand."
+        badge="Workforce Solutions & Staffing Services"
+        title="Professional Manpower"
+        highlight="& Workforce Solutions"
+        subtitle="From contingent and permanent staffing to managed on-site coordination, skill screening, and compliance-ready operational support across Bihar & Jharkhand."
         breadcrumbs={[{ label: 'Services' }]}
       />
 
-      {/* Services List */}
+      {/* Core Workforce Solutions Suite (ManpowerGroup-Aligned Capabilities) */}
+      <section className="subpage-section subpage-section--soft">
+        <div className="container">
+          <div className="section-head-center">
+            <div className="hero__pill-tag">
+              <span className="pill-dot" />
+              <span className="pill-divider" />
+              <span className="pill-text">Engagement Models</span>
+            </div>
+            <h2 className="overview-title" style={{ marginTop: '14px' }}>
+              End-to-End Workforce Solutions Tailored to Your Business
+            </h2>
+            <p className="faq-main-desc">
+              Whether you need flexible contingent headcount for seasonal demand, permanent hiring support, or managed site supervision, we structure engagements around your exact operational goals.
+            </p>
+          </div>
+
+          <div className="solutions-models-grid">
+            {workforceSolutions.map((sol, idx) => (
+              <motion.div
+                key={sol.id}
+                className="solution-model-card"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+              >
+                <div className="solution-model-card__head">
+                  <div className="solution-model-card__icon">
+                    <Icon icon={sol.icon} width={24} color="#9bde4a" />
+                  </div>
+                  <span className="solution-model-card__badge">{sol.badge}</span>
+                </div>
+                <h3 className="solution-model-card__title">{sol.title}</h3>
+                <p className="solution-model-card__desc">{sol.summary}</p>
+                <ul className="solution-model-card__points">
+                  {sol.highlights.map((pt) => (
+                    <li key={pt}>
+                      <Icon icon="lucide:check-circle-2" width={15} className="point-icon" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Detailed On-Ground Sectoral Services List */}
       <section className="subpage-section">
         <div className="container">
+          <div className="section-head-center">
+            <div className="hero__pill-tag">
+              <span className="pill-dot" />
+              <span className="pill-divider" />
+              <span className="pill-text">Field Deployment Divisions</span>
+            </div>
+            <h2 className="overview-title" style={{ marginTop: '14px' }}>
+              Specialized On-Ground Staffing Categories
+            </h2>
+            <p className="faq-main-desc">
+              Explore role specifications, operational duties, and shift-ready manpower categories supplied across hospitals, corporate offices, warehouses, and industrial sites.
+            </p>
+          </div>
+
           <div className="services-detailed-list">
-            {servicesData.map((service, index) => (
+            {onGroundServices.map((service, index) => (
               <motion.article
                 key={service.id}
                 className={`service-detail-row ${index % 2 === 1 ? 'service-detail-row--reverse' : ''}`}
@@ -179,7 +147,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 3-Step Service Approach */}
+      {/* 4-Stage Workforce Delivery Lifecycle */}
       <section className="subpage-section subpage-section--dark">
         <div className="container">
           <div className="section-head-center">
@@ -189,19 +157,24 @@ export default function ServicesPage() {
               <span className="pill-text">Operational Methodology</span>
             </div>
             <h2 className="section-title-white">
-              Our 3-Step Service Delivery Approach
+              Our 4-Stage Workforce Delivery Lifecycle
             </h2>
             <p className="section-desc-light">
-              How SHREE RaSo RATNA ensures transparent, dependable, and swift workforce coordination from requirement to shift deployment.
+              How SHREE RaSo RATNA moves seamlessly from requirement discovery and skill screening to verified onboarding and ongoing attendance governance.
             </p>
           </div>
 
-          <div className="methodology-grid">
-            {steps.map((step) => (
-              <div key={step.step} className="methodology-card">
-                <div className="methodology-num">{step.step}</div>
-                <h3 className="methodology-title">{step.title}</h3>
-                <p className="methodology-desc">{step.desc}</p>
+          <div className="methodology-grid methodology-grid--four">
+            {deliveryStages.map((stage) => (
+              <div key={stage.step} className="methodology-card">
+                <div className="methodology-card__top">
+                  <span className="methodology-num">{stage.step}</span>
+                  <div className="methodology-icon">
+                    <Icon icon={stage.icon} width={20} color="#9bde4a" />
+                  </div>
+                </div>
+                <h3 className="methodology-title">{stage.title}</h3>
+                <p className="methodology-desc">{stage.desc}</p>
               </div>
             ))}
           </div>
@@ -241,4 +214,3 @@ export default function ServicesPage() {
     </div>
   )
 }
-

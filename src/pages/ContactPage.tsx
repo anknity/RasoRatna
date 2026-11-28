@@ -10,6 +10,7 @@ export default function ContactPage() {
     contactPerson: '',
     phone: '',
     email: '',
+    engagementModel: 'Contingent / Temporary Staffing',
     sector: 'Healthcare & Hospitals',
     location: 'Patna, Bihar',
     headcount: '10 to 25 Staff',
@@ -30,13 +31,14 @@ export default function ContactPage() {
     e.preventDefault()
 
     const subject = encodeURIComponent(
-      `Staffing Requirement Inquiry - ${formData.companyName || 'New Client'} (${formData.sector})`
+      `Staffing Requirement Inquiry - ${formData.companyName || 'New Client'} (${formData.engagementModel})`
     )
     const body = encodeURIComponent(
       `Company Name: ${formData.companyName}\n` +
       `Contact Person: ${formData.contactPerson}\n` +
       `Phone: ${formData.phone}\n` +
       `Email: ${formData.email}\n` +
+      `Engagement Model: ${formData.engagementModel}\n` +
       `Sector: ${formData.sector}\n` +
       `Target Location: ${formData.location}\n` +
       `Required Headcount: ${formData.headcount}\n` +
@@ -361,23 +363,45 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="form-group">
-                      <label className="form-label" htmlFor="shiftPattern">
-                        Shift Pattern Required
-                      </label>
-                      <select
-                        id="shiftPattern"
-                        name="shiftPattern"
-                        value={formData.shiftPattern}
-                        onChange={handleChange}
-                        className="form-select"
-                      >
-                        <option>General Day Shift (8-9 hrs)</option>
-                        <option>2 Shifts (Morning / Evening)</option>
-                        <option>24/7 Coverage (3 Rotational Shifts)</option>
-                        <option>Night Shift Only</option>
-                        <option>Custom Shift Schedule</option>
-                      </select>
+                    <div className="form-row form-row--two">
+                      <div className="form-group">
+                        <label className="form-label" htmlFor="engagementModel">
+                          Workforce Engagement Model
+                        </label>
+                        <select
+                          id="engagementModel"
+                          name="engagementModel"
+                          value={formData.engagementModel}
+                          onChange={handleChange}
+                          className="form-select"
+                        >
+                          <option>Contingent / Temporary Staffing</option>
+                          <option>Permanent / Direct Recruitment</option>
+                          <option>Managed Workforce Coordination</option>
+                          <option>Seasonal / Bulk Hiring Ramp-Up</option>
+                          <option>Operational / Facility Outsourcing</option>
+                          <option>Facility Management Subcontracting</option>
+                        </select>
+                      </div>
+
+                      <div className="form-group">
+                        <label className="form-label" htmlFor="shiftPattern">
+                          Shift Pattern Required
+                        </label>
+                        <select
+                          id="shiftPattern"
+                          name="shiftPattern"
+                          value={formData.shiftPattern}
+                          onChange={handleChange}
+                          className="form-select"
+                        >
+                          <option>General Day Shift (8-9 hrs)</option>
+                          <option>2 Shifts (Morning / Evening)</option>
+                          <option>24/7 Coverage (3 Rotational Shifts)</option>
+                          <option>Night Shift Only</option>
+                          <option>Custom Shift Schedule</option>
+                        </select>
+                      </div>
                     </div>
 
                     <div className="form-group">

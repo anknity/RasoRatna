@@ -12,11 +12,11 @@ const navLinks = [
 ]
 
 const servicesList = [
+  { label: 'Contingent & Permanent Staffing', path: '/services' },
+  { label: 'Managed Workforce Coordination', path: '/services' },
   { label: 'Housekeeping & Sanitation', path: '/services' },
   { label: 'Non-Clinical Hospital Support', path: '/services' },
-  { label: 'Office & Administrative Support', path: '/services' },
-  { label: 'Warehouse, Packing & Logistics', path: '/services' },
-  { label: 'General Helpers & Site Support', path: '/services' },
+  { label: 'Office, Warehouse & Site Support', path: '/services' },
 ]
 
 export default function Footer() {
@@ -28,9 +28,15 @@ export default function Footer() {
           {/* Col 1: Brand & Registration */}
           <div className="site-footer__col site-footer__col--brand">
             <Link to="/" className="site-footer__logo">
-              <span className="logo-dot" />
-              <span className="logo-bar" />
-              <span className="logo-name">SHREE RaSo RATNA</span>
+              <img
+                src="/images/logo.png"
+                alt="SHREE RaSo RATNA Logo"
+                className="site-footer__logo-img"
+              />
+              <div className="site-footer__logo-text">
+                <span className="logo-name">SHREE RaSo RATNA</span>
+                <span className="logo-tagline">Manpower & Workforce Solutions</span>
+              </div>
             </Link>
             <p className="site-footer__about">
               Registered Micro Enterprise (UDYAM-JH20-0143778) under the Ministry of MSME, Government of India. Providing reliable manpower supply and workforce staffing support across Bihar & Jharkhand.

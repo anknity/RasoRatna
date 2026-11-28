@@ -102,6 +102,14 @@ const faqs = [
     a: 'Yes. We actively welcome partnerships with national and regional Facility Management (FM) companies who have won master service agreements in Patna, Bihar, or Ranchi, Jharkhand, and need a dependable, compliant local manpower supplier to execute on-ground staffing.',
   },
   {
+    q: 'Do you support both temporary/contingent staffing and permanent hiring?',
+    a: 'Yes. We provide flexible contingent and seasonal staffing for shift surges, leaves, or project timelines, as well as structured sourcing, screening, and direct placement coordination for permanent operational and supervisory roles.',
+  },
+  {
+    q: 'What screening and pre-deployment orientation do candidates receive?',
+    a: 'Candidates undergo role-suitability screening, identity and address document verification, and pre-deployment orientation covering workplace etiquette, attendance discipline, hygiene protocols, and site-specific PPE safety rules before reporting on Day 1.',
+  },
+  {
     q: 'How are statutory obligations (PF, ESIC, GST) handled?',
     a: 'As stated in our official company charter, client-specific deployment, statutory compliance, PF/ESI, payroll, and other obligations will be confirmed according to the agreed contract scope and applicable labor laws. All commercial proposals outline statutory heads with 100% clarity.',
   },

@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Icon } from '@iconify/react'
+import { workforceSolutions } from '../data/workforceData'
 import './Services.css'
 
 export default function Services() {
@@ -17,7 +18,7 @@ export default function Services() {
             <div className="hero__pill-tag hero__pill-tag--dark">
               <span className="pill-dot" />
               <span className="pill-divider pill-divider--light" />
-              <span className="pill-text pill-text--light">Our Services</span>
+              <span className="pill-text pill-text--light">Workforce Solutions & Services</span>
             </div>
             <motion.h2
               className="services__title"
@@ -25,8 +26,8 @@ export default function Services() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6 }}
             >
-              Boost Your Operations <br />
-              with Our Workforce Expertise
+              Complete Manpower Solutions <br />
+              Built Around Your Operations
             </motion.h2>
           </div>
 
@@ -37,10 +38,52 @@ export default function Services() {
             transition={{ duration: 0.6, delay: 0.15 }}
           >
             <Link to="/services" className="btn-outline-pill">
-              <span>View All Services</span>
+              <span>Explore All Solutions</span>
               <Icon icon="lucide:arrow-right" width={16} />
             </Link>
           </motion.div>
+        </div>
+
+        {/* 6 Core Workforce Solutions Pillars (Structured Staffing Models) */}
+        <div className="solutions-suite-grid">
+          {workforceSolutions.map((sol, idx) => (
+            <motion.div
+              key={sol.id}
+              className="solution-pillar-card"
+              initial={{ opacity: 0, y: 24 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.08 * idx }}
+            >
+              <div className="solution-pillar-card__top">
+                <div className="solution-pillar-card__icon">
+                  <Icon icon={sol.icon} width={22} />
+                </div>
+                <span className="solution-pillar-card__badge">{sol.badge}</span>
+              </div>
+              <h3 className="solution-pillar-card__title">{sol.title}</h3>
+              <p className="solution-pillar-card__desc">{sol.summary}</p>
+              <ul className="solution-pillar-card__list">
+                {sol.highlights.map((item) => (
+                  <li key={item}>
+                    <Icon icon="lucide:check" width={14} className="solution-check" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Subheading for Featured On-Ground Divisions */}
+        <div className="services__divisions-head">
+          <div>
+            <span className="divisions-eyebrow">On-Ground Deployment Divisions</span>
+            <h3 className="divisions-title">Specialized Field Teams Ready for Shift Deployment</h3>
+          </div>
+          <Link to="/services" className="divisions-link">
+            <span>View all 6 deployment divisions</span>
+            <Icon icon="lucide:arrow-up-right" width={16} />
+          </Link>
         </div>
 
         {/* 3 Featured Cards: [Dark Card] [Lime Highlight Card] [Dark Card] */}
