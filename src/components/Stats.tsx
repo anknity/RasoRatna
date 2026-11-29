@@ -1,41 +1,39 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
 import './Stats.css'
 
-const statsData = [
-  { value: '8+', label: 'Major Industry Sectors' },
-  { value: '100%', label: 'Transparent Terms' },
-  { value: '1', label: 'Single Point Coordinator' },
-  { value: 'MSME', label: 'Gov. Registered Enterprise' },
+const impactItems = [
+  { value: '8+', label: 'Industry Sectors' },
+  { value: '100%', label: 'Written Terms' },
+  { value: '1 SPOC', label: 'Dedicated Coordinator' },
 ]
 
 export default function Stats() {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-40px' })
-
   return (
-    <section className="stats" ref={ref}>
-      <div className="container stats__inner">
-        {statsData.map((stat, index) => (
-          <div key={stat.label} className="stat-group">
-            <motion.div
-              className="stat-box"
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <div className="stat-value">{stat.value}</div>
-              <div className="stat-label">{stat.label}</div>
-            </motion.div>
+    <section className="impact-section">
+      <div className="container">
+        <div className="impact-card">
+          <div className="impact-orb impact-orb--tr" aria-hidden="true" />
+          <div className="impact-orb impact-orb--bl" aria-hidden="true" />
 
-            {index < statsData.length - 1 && (
-              <div className="stat-pill-divider">
-                <span className="divider-dot" />
-                <span className="divider-bar" />
+          <div className="impact-grid">
+            <div className="impact-intro">
+              <h3>
+                Built on Clear
+                <br />
+                Accountability
+              </h3>
+              <p>
+                MSME registered (UDYAM-JH20-0143778) serving Ranchi &amp; Patna with transparent terms.
+              </p>
+            </div>
+
+            {impactItems.map((item) => (
+              <div key={item.label} className="impact-metric">
+                <span className="impact-metric__val">{item.value}</span>
+                <span className="impact-metric__label">{item.label}</span>
               </div>
-            )}
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     </section>
   )

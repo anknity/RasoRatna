@@ -1,5 +1,4 @@
 import { ReactNode } from 'react'
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Icon } from '@iconify/react'
 import './PageHeader.css'
@@ -28,93 +27,40 @@ export default function PageHeader({
   visual,
 }: PageHeaderProps) {
   return (
-    <section className={`page-header page-header--${variant}`}>
-      <div className="page-header__pattern" aria-hidden="true" />
-      <div className="page-header__glow" aria-hidden="true" />
-      <div className="page-header__glow-secondary" aria-hidden="true" />
-
-      <div className="container page-header__inner">
-        {/* Left Column: Breadcrumbs, Eyebrow Pill, Title, Subtitle & Actions */}
-        <div className="page-header__left">
-          <motion.nav
-            className="page-header__breadcrumbs"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            aria-label="Breadcrumbs"
-          >
-            <Link to="/" className="breadcrumb-item breadcrumb-item--home">
-              <Icon icon="lucide:home" width={14} />
+    <section className={`clean-ph clean-ph--${variant}`}>
+      <div className="container clean-ph__grid">
+        <div className="clean-ph__left">
+          <nav className="clean-ph__crumbs" aria-label="Breadcrumbs">
+            <Link to="/" className="crumb-link">
+              <Icon icon="lucide:home" width={13} />
               <span>Home</span>
             </Link>
-            {breadcrumbs.map((crumb, idx) => (
-              <span key={idx} className="breadcrumb-wrapper">
-                <Icon icon="lucide:chevron-right" width={12} className="breadcrumb-sep" />
-                {crumb.path ? (
-                  <Link to={crumb.path} className="breadcrumb-item">
-                    {crumb.label}
+            {breadcrumbs.map((c, idx) => (
+              <span key={idx} className="crumb-sep-wrap">
+                <Icon icon="lucide:chevron-right" width={12} />
+                {c.path ? (
+                  <Link to={c.path} className="crumb-link">
+                    {c.label}
                   </Link>
                 ) : (
-                  <span className="breadcrumb-item breadcrumb-item--active">
-                    {crumb.label}
-                  </span>
+                  <span className="crumb-active">{c.label}</span>
                 )}
               </span>
             ))}
-          </motion.nav>
+          </nav>
 
-          <motion.div
-            className="page-header__badge"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35, delay: 0.06 }}
-          >
-            <span className="badge-dot" />
-            <span className="badge-bar" />
-            <span className="badge-text">{badge}</span>
-          </motion.div>
+          <span className="pill-tag pill-tag--lime clean-ph__badge">{badge}</span>
 
-          <motion.h1
-            className="page-header__title"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.12 }}
-          >
-            {title} {highlight && <span className="title-highlight">{highlight}</span>}
-          </motion.h1>
+          <h1 className="clean-ph__title">
+            {title} {highlight && <span className="clean-ph__underline">{highlight}</span>}
+          </h1>
 
-          <motion.p
-            className="page-header__subtitle"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.18 }}
-          >
-            {subtitle}
-          </motion.p>
+          <p className="clean-ph__sub">{subtitle}</p>
 
-          {actions && (
-            <motion.div
-              className="page-header__actions"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.24 }}
-            >
-              {actions}
-            </motion.div>
-          )}
+          {actions && <div className="clean-ph__actions">{actions}</div>}
         </div>
 
-        {/* Right Column: Clean Purpose-Built Interactive / Summary Panel */}
-        {visual && (
-          <motion.div
-            className="page-header__right"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.18 }}
-          >
-            {visual}
-          </motion.div>
-        )}
+        {visual && <div className="clean-ph__right">{visual}</div>}
       </div>
     </section>
   )

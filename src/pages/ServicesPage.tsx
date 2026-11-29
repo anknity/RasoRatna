@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Icon } from '@iconify/react'
 import PageHeader from './PageHeader'
@@ -7,59 +6,59 @@ import './Pages.css'
 
 export default function ServicesPage() {
   return (
-    <div className="subpage services-page">
+    <div className="subpage">
       <PageHeader
         variant="services"
-        badge="Workforce Solutions & Staffing Services"
-        title="Professional Manpower"
-        highlight="& Workforce Solutions"
-        subtitle="From contingent and permanent staffing to managed on-site coordination, skill screening, and compliance-ready operational support across Bihar & Jharkhand."
+        badge="Workforce Solutions & Staffing"
+        title="Complete Manpower"
+        highlight="Solutions"
+        subtitle="Contingent staffing, permanent recruitment, managed site coordination, and verified field teams across Bihar & Jharkhand."
         breadcrumbs={[{ label: 'Services' }]}
         actions={
           <>
-            <Link to="/contact" className="ph-btn-primary">
-              <span>Request Staffing Quote</span>
-              <Icon icon="lucide:arrow-right" width={16} />
+            <Link to="/contact" className="btn-clean-primary">
+              <span>Request Quote</span>
+              <Icon icon="lucide:arrow-right" width={15} />
             </Link>
-            <a href="tel:+919870418329" className="ph-btn-ghost">
-              <Icon icon="lucide:phone" width={16} />
+            <a href="tel:+919870418329" className="btn-clean-outline">
+              <Icon icon="lucide:phone" width={15} />
               <span>+91-9870418329</span>
             </a>
           </>
         }
         visual={
-          <div className="ph-panel-card">
-            <div className="ph-panel-head">
-              <span className="ph-panel-title">Workforce Solutions Portfolio</span>
-              <span className="ph-panel-pill">6 Models · 6 Divisions</span>
+          <div className="cph-card cph-card--dark">
+            <div className="cph-card__head">
+              <span className="cph-card__title">Staffing Portfolio</span>
+              <span className="cph-pill cph-pill--lime">6 Models</span>
             </div>
-            <div className="ph-index-list">
-              <div className="ph-index-item">
-                <span className="ph-index-num">01</span>
+            <div className="cph-rows">
+              <div className="cph-row">
+                <span className="cph-row-num">01</span>
                 <div>
-                  <strong>Contingent & Flexible Staffing</strong>
-                  <span>Seasonal, shift-based & contract-to-hire support</span>
+                  <strong>Contingent &amp; Temporary Staffing</strong>
+                  <span>Shift-based &amp; seasonal flexibility</span>
                 </div>
               </div>
-              <div className="ph-index-item">
-                <span className="ph-index-num">02</span>
+              <div className="cph-row">
+                <span className="cph-row-num">02</span>
                 <div>
-                  <strong>Permanent & Direct Recruitment</strong>
-                  <span>Role profiling, screening & local placement</span>
+                  <strong>Permanent &amp; Direct Hiring</strong>
+                  <span>Screened local placement</span>
                 </div>
               </div>
-              <div className="ph-index-item">
-                <span className="ph-index-num">03</span>
+              <div className="cph-row">
+                <span className="cph-row-num">03</span>
                 <div>
                   <strong>Managed Site Coordination</strong>
-                  <span>Single SPOC, muster checks & standby relief</span>
+                  <span>Single SPOC &amp; attendance audits</span>
                 </div>
               </div>
-              <div className="ph-index-item">
-                <span className="ph-index-num">04</span>
+              <div className="cph-row">
+                <span className="cph-row-num">04</span>
                 <div>
-                  <strong>Onboarding, Safety & Compliance</strong>
-                  <span>PPE orientation & transparent statutory clarity</span>
+                  <strong>Onboarding &amp; Compliance</strong>
+                  <span>PPE briefing &amp; statutory clarity</span>
                 </div>
               </div>
             </div>
@@ -67,196 +66,138 @@ export default function ServicesPage() {
         }
       />
 
-      {/* Core Workforce Solutions Suite (ManpowerGroup-Aligned Capabilities) */}
-      <section className="subpage-section subpage-section--soft">
+      {/* Engagement Models */}
+      <section className="sub-sec">
         <div className="container">
-          <div className="section-head-center">
-            <div className="hero__pill-tag">
-              <span className="pill-dot" />
-              <span className="pill-divider" />
-              <span className="pill-text">Engagement Models</span>
+          <div className="sub-sec__head">
+            <div>
+              <span className="pill-tag">Engagement Models</span>
+              <h2 className="sub-sec__title">Flexible Workforce Solutions</h2>
             </div>
-            <h2 className="overview-title" style={{ marginTop: '14px' }}>
-              End-to-End Workforce Solutions Tailored to Your Business
-            </h2>
-            <p className="faq-main-desc">
-              Whether you need flexible contingent headcount for seasonal demand, permanent hiring support, or managed site supervision, we structure engagements around your exact operational goals.
+            <p className="sub-sec__desc">
+              Structured around your shift rosters, compliance standards, and hiring timelines.
             </p>
           </div>
 
-          <div className="solutions-models-grid">
-            {workforceSolutions.map((sol, idx) => (
-              <motion.div
-                key={sol.id}
-                className="solution-model-card"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
-              >
-                <div className="solution-model-card__head">
-                  <div className="solution-model-card__icon">
-                    <Icon icon={sol.icon} width={24} color="#9bde4a" />
+          <div className="clean-grid-3">
+            {workforceSolutions.map((sol) => (
+              <div key={sol.id} className="clean-card">
+                <div className="clean-card__top">
+                  <div className="clean-card__icon">
+                    <Icon icon={sol.icon} width={20} />
                   </div>
-                  <span className="solution-model-card__badge">{sol.badge}</span>
+                  <span className="pill-tag pill-tag--lime">{sol.badge}</span>
                 </div>
-                <h3 className="solution-model-card__title">{sol.title}</h3>
-                <p className="solution-model-card__desc">{sol.summary}</p>
-                <ul className="solution-model-card__points">
+                <h3 className="clean-card__title">{sol.title}</h3>
+                <p className="clean-card__desc">{sol.summary}</p>
+                <ul className="clean-list">
                   {sol.highlights.map((pt) => (
                     <li key={pt}>
-                      <Icon icon="lucide:check-circle-2" width={15} className="point-icon" />
+                      <Icon icon="lucide:check" width={14} />
                       <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Detailed On-Ground Sectoral Services List */}
-      <section className="subpage-section">
-        <div className="container">
-          <div className="section-head-center">
-            <div className="hero__pill-tag">
-              <span className="pill-dot" />
-              <span className="pill-divider" />
-              <span className="pill-text">Field Deployment Divisions</span>
-            </div>
-            <h2 className="overview-title" style={{ marginTop: '14px' }}>
-              Specialized On-Ground Staffing Categories
-            </h2>
-            <p className="faq-main-desc">
-              Explore role specifications, operational duties, and shift-ready manpower categories supplied across hospitals, corporate offices, warehouses, and industrial sites.
-            </p>
-          </div>
-
-          <div className="services-detailed-list">
-            {onGroundServices.map((service, index) => (
-              <motion.article
-                key={service.id}
-                className={`service-detail-row ${index % 2 === 1 ? 'service-detail-row--reverse' : ''}`}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.6 }}
-              >
-                {/* Visual Image Column */}
-                <div className="service-detail__visual">
-                  <div className="service-detail__img-frame">
-                    <img
-                      src={service.img}
-                      alt={service.title}
-                      className="service-detail__img"
-                    />
-                    <div className="service-detail__badge-tag">
-                      <span className="badge-tag-id">{service.id}</span>
-                      <span className="badge-tag-cat">{service.category}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Content Column */}
-                <div className="service-detail__content">
-                  <div className="service-detail__num">SERVICE #{service.id}</div>
-                  <h2 className="service-detail__title">{service.title}</h2>
-                  <p className="service-detail__lead">{service.lead}</p>
-
-                  <h3 className="service-detail__subhead">Scope of Responsibilities:</h3>
-                  <ul className="service-detail__points">
-                    {service.details.map((point, idx) => (
-                      <li key={idx} className="service-point-item">
-                        <Icon icon="lucide:check-circle-2" width={18} className="point-icon" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="service-detail__roles-box">
-                    <span className="roles-box-label">Typical Roles Deployed:</span>
-                    <div className="roles-tags">
-                      {service.roles.map((role) => (
-                        <span key={role} className="role-tag">
-                          {role}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="service-detail__action">
-                    <Link to="/contact" className="btn-service-inquire">
-                      <span>Inquire About This Service</span>
-                      <Icon icon="lucide:arrow-right" width={16} />
-                    </Link>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4-Stage Workforce Delivery Lifecycle */}
-      <section className="subpage-section subpage-section--dark">
-        <div className="container">
-          <div className="section-head-center">
-            <div className="hero__pill-tag hero__pill-tag--glass">
-              <span className="pill-dot" />
-              <span className="pill-divider" />
-              <span className="pill-text">Operational Methodology</span>
-            </div>
-            <h2 className="section-title-white">
-              Our 4-Stage Workforce Delivery Lifecycle
-            </h2>
-            <p className="section-desc-light">
-              How SHREE RaSo RATNA moves seamlessly from requirement discovery and skill screening to verified onboarding and ongoing attendance governance.
-            </p>
-          </div>
-
-          <div className="methodology-grid methodology-grid--four">
-            {deliveryStages.map((stage) => (
-              <div key={stage.step} className="methodology-card">
-                <div className="methodology-card__top">
-                  <span className="methodology-num">{stage.step}</span>
-                  <div className="methodology-icon">
-                    <Icon icon={stage.icon} width={20} color="#9bde4a" />
-                  </div>
-                </div>
-                <h3 className="methodology-title">{stage.title}</h3>
-                <p className="methodology-desc">{stage.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Conversion Banner */}
-      <section className="subpage-cta-banner">
+      {/* On-Ground Divisions */}
+      <section className="sub-sec" style={{ paddingTop: 0 }}>
         <div className="container">
-          <div className="cta-banner-box">
-            <div className="cta-banner-content">
-              <h2 className="cta-banner-title">
-                Need Customized Workforce for Your Facility?
-              </h2>
-              <p className="cta-banner-desc">
-                Contact our deployment coordination desk. We provide role breakdowns, commercial quotations, and candidate deployment timelines for your specific requirements in Patna & Ranchi.
-              </p>
+          <div className="sub-sec__head">
+            <div>
+              <span className="pill-tag">Field Divisions</span>
+              <h2 className="sub-sec__title">On-Ground Staffing Categories</h2>
             </div>
-            <div className="cta-banner-actions">
-              <Link to="/contact" className="btn-banner-primary">
-                <span>Request Staffing Quote</span>
-                <Icon icon="lucide:arrow-right" width={18} />
+          </div>
+
+          <div className="clean-detail-list">
+            {onGroundServices.map((svc, idx) => (
+              <article
+                key={svc.id}
+                className={`clean-detail-row ${idx % 2 === 1 ? 'clean-detail-row--rev' : ''}`}
+              >
+                <div className="clean-detail-media">
+                  <img src={svc.img} alt={svc.title} loading="lazy" />
+                  <span className="clean-detail-badge">
+                    {svc.id} · {svc.category}
+                  </span>
+                </div>
+
+                <div className="clean-detail-body">
+                  <h3>{svc.title}</h3>
+                  <p className="clean-detail-lead">{svc.lead}</p>
+                  <ul className="clean-list">
+                    {svc.details.slice(0, 4).map((pt) => (
+                      <li key={pt}>
+                        <Icon icon="lucide:check" width={14} />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="clean-chips">
+                    {svc.roles.map((r) => (
+                      <span key={r} className="clean-chip">
+                        {r}
+                      </span>
+                    ))}
+                  </div>
+                  <Link to="/contact" className="btn-clean-primary">
+                    <span>Inquire Now</span>
+                    <Icon icon="lucide:arrow-right" width={15} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4-Stage Lifecycle */}
+      <section className="sub-sec" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="dark-bento-box">
+            <div className="dark-bento-head">
+              <span className="pill-tag pill-tag--lime">Delivery Lifecycle</span>
+              <h2>4-Stage Workforce Process</h2>
+              <p>From requirement scoping and skill screening to verified onboarding and daily attendance audits.</p>
+            </div>
+            <div className="dark-grid-4">
+              {deliveryStages.map((s) => (
+                <div key={s.step} className="dark-step-card">
+                  <span className="dark-step-num">{s.step}</span>
+                  <h4>{s.title}</h4>
+                  <p>{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sub-cta">
+        <div className="container">
+          <div className="sub-cta__box">
+            <div>
+              <h2>Need Staffing for Your Facility?</h2>
+              <p>Discuss roles, headcount, and deployment timelines directly with our Ranchi &amp; Patna desk.</p>
+            </div>
+            <div className="sub-cta__btns">
+              <Link to="/contact" className="btn-clean-primary">
+                <span>Request Quote</span>
+                <Icon icon="lucide:arrow-right" width={15} />
               </Link>
               <a
                 href="https://wa.me/919870418329"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-banner-whatsapp"
+                className="btn-clean-outline"
               >
-                <Icon icon="mdi:whatsapp" width={20} />
-                <span>Quick WhatsApp Chat</span>
+                <Icon icon="mdi:whatsapp" width={17} />
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>

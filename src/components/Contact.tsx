@@ -1,169 +1,222 @@
-import { useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useState, FormEvent } from 'react'
 import { Icon } from '@iconify/react'
 import { serviceOptionsList } from '../data/workforceData'
 import './Contact.css'
 
 export default function Contact() {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-  const [form, setForm] = useState({ name: '', org: '', phone: '', service: '', message: '' })
+  const [form, setForm] = useState({
+    name: '',
+    org: '',
+    phone: '',
+    location: 'Patna, Bihar',
+    service: '',
+    message: '',
+  })
   const [sent, setSent] = useState(false)
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    // Compose mailto link
     const subject = encodeURIComponent(`Staffing Inquiry from ${form.name} – ${form.org}`)
     const body = encodeURIComponent(
-      `Name: ${form.name}\nOrganisation: ${form.org}\nPhone: ${form.phone}\nService Required: ${form.service}\n\nMessage:\n${form.message}`
+      `Name: ${form.name}\nOrganisation: ${form.org}\nPhone: ${form.phone}\nLocation: ${form.location}\nService Required: ${form.service}\n\nMessage:\n${form.message}`
     )
     window.location.href = `mailto:Shreerasoratna@gmail.com?subject=${subject}&body=${body}`
     setSent(true)
   }
 
   return (
-    <section id="contact" className="contact" ref={ref}>
-      <div className="contact__bg" />
-      <div className="contact__orb" />
+    <section id="contact" className="contact-clean">
+      <div className="container">
+        <div className="contact-clean__grid">
+          {/* Left: Verified Company Details */}
+          <div className="contact-clean__info">
+            <div>
+              <span className="pill-tag pill-tag--lime">Direct Operations Desk</span>
+              <h2 className="contact-clean__title">
+                Let’s Discuss Your Staffing Requirements
+              </h2>
+              <p className="contact-clean__desc">
+                Share your roles, headcount, and location. Written commercial terms and scope are confirmed before any deployment begins.
+              </p>
 
-      <div className="container contact__inner">
-        {/* Info */}
-        <motion.div
-          className="contact__info"
-          initial={{ opacity: 0, x: -40 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="section-label">Contact Us</div>
-          <h2 className="section-title contact__title">
-            Let's Discuss Your <br />
-            <span className="text-lime-on-dark">Staffing Requirements</span>
-          </h2>
-          <p className="contact__desc">
-            Reach out to discuss your roles, headcount and deployment needs. We confirm scope and commercial terms in writing before work begins.
-          </p>
+              <div className="contact-clean__cards">
+                <a href="tel:+919870418329" className="cc-detail-card">
+                  <span className="cc-detail-icon">
+                    <Icon icon="lucide:phone" width={16} />
+                  </span>
+                  <div>
+                    <span>Phone / WhatsApp</span>
+                    <strong>+91-9870418329</strong>
+                  </div>
+                </a>
 
-          <div className="contact__details">
-            {[
-              { icon: 'mdi:phone', label: 'Phone / WhatsApp', val: '+91-9870418329', href: 'tel:+919870418329' },
-              { icon: 'mdi:email-outline', label: 'Email', val: 'Shreerasoratna@gmail.com', href: 'mailto:Shreerasoratna@gmail.com' },
-              { icon: 'mdi:map-marker-outline', label: 'Registered Address', val: 'C1, Motil Apartment, Kanke Road, Gandhinagar, Ranchi – 834008', href: undefined },
-              { icon: 'mdi:certificate-outline', label: 'UDYAM Registration', val: 'UDYAM-JH20-0143778', href: undefined },
-            ].map((d) => (
-              <div key={d.label} className="contact__detail">
-                <div className="contact__detail-icon">
-                  <Icon icon={d.icon} width={22} />
+                <a href="mailto:Shreerasoratna@gmail.com" className="cc-detail-card">
+                  <span className="cc-detail-icon">
+                    <Icon icon="lucide:mail" width={16} />
+                  </span>
+                  <div>
+                    <span>Official Email</span>
+                    <strong>Shreerasoratna@gmail.com</strong>
+                  </div>
+                </a>
+
+                <div className="cc-detail-card">
+                  <span className="cc-detail-icon">
+                    <Icon icon="lucide:badge-check" width={16} />
+                  </span>
+                  <div>
+                    <span>Udyam Registration</span>
+                    <strong>UDYAM-JH20-0143778</strong>
+                  </div>
                 </div>
-                <div>
-                  <div className="contact__detail-label">{d.label}</div>
-                  {d.href
-                    ? <a href={d.href} className="contact__detail-val contact__detail-val--link">{d.val}</a>
-                    : <div className="contact__detail-val">{d.val}</div>
-                  }
+
+                <div className="cc-detail-card">
+                  <span className="cc-detail-icon">
+                    <Icon icon="lucide:compass" width={16} />
+                  </span>
+                  <div>
+                    <span>Service Hubs</span>
+                    <strong>Ranchi &amp; Patna, Bihar</strong>
+                  </div>
+                </div>
+
+                <div className="cc-detail-card cc-detail-card--full">
+                  <span className="cc-detail-icon">
+                    <Icon icon="lucide:map-pin" width={16} />
+                  </span>
+                  <div>
+                    <span>Registered Office</span>
+                    <strong>C1, Motil Apartment, Kanke Road, Gandhinagar, Ranchi – 834008</strong>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
-
-          <div className="contact__wa">
-            <a href="https://wa.me/919870418329" target="_blank" rel="noopener noreferrer" className="btn-primary">
-              <Icon icon="mdi:whatsapp" width={20} />
-              Chat on WhatsApp
-            </a>
-          </div>
-        </motion.div>
-
-        {/* Form */}
-        <motion.div
-          className="contact__form-wrap"
-          initial={{ opacity: 0, x: 40 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.15 }}
-        >
-          {sent ? (
-            <div className="contact__success">
-              <Icon icon="mdi:check-circle" width={56} className="contact__success-icon" />
-              <h3>Opening your email client…</h3>
-              <p>Fill in your preferred email app and send. We'll get back to you shortly!</p>
-              <button className="btn-primary" onClick={() => setSent(false)}>Send Another Inquiry</button>
             </div>
-          ) : (
-            <form className="contact__form" onSubmit={handleSubmit}>
-              <div className="contact__form-row">
-                <div className="contact__form-group">
-                  <label>Your Name *</label>
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Full name"
-                    value={form.name}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-                <div className="contact__form-group">
-                  <label>Organisation *</label>
-                  <input
-                    type="text"
-                    name="org"
-                    placeholder="Company / Hospital / Institution"
-                    value={form.org}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
+
+            <div className="contact-clean__actions">
+              <a
+                href="https://wa.me/919870418329"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-clean-primary"
+              >
+                <Icon icon="mdi:whatsapp" width={18} />
+                <span>Chat on WhatsApp</span>
+              </a>
+              <a href="tel:+919870418329" className="btn-clean-outline">
+                <Icon icon="lucide:phone-call" width={16} />
+                <span>Call Desk</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Clean Minimalist Inquiry Form */}
+          <div className="contact-clean__form-card">
+            {sent ? (
+              <div className="cc-success">
+                <Icon icon="lucide:check-circle-2" width={42} />
+                <h3>Opening your email client…</h3>
+                <p>Send the pre-filled inquiry to Shreerasoratna@gmail.com and our coordinator will reply shortly.</p>
+                <button type="button" className="btn-clean-outline" onClick={() => setSent(false)}>
+                  Send Another Inquiry
+                </button>
               </div>
-              <div className="contact__form-row">
-                <div className="contact__form-group">
-                  <label>Phone Number *</label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="+91-XXXXXXXXXX"
-                    value={form.phone}
-                    onChange={handleChange}
-                    required
-                  />
+            ) : (
+              <form className="cc-form" onSubmit={handleSubmit}>
+                <div className="cc-form-head">
+                  <h3>Quick Staffing Inquiry</h3>
+                  <span>Written scope &amp; rates confirmed upfront</span>
                 </div>
-                <div className="contact__form-group">
-                  <label>Service Required</label>
-                  <select name="service" value={form.service} onChange={handleChange}>
+
+                <div className="cc-form-row">
+                  <div className="cc-field">
+                    <label htmlFor="c-name">Your Name *</label>
+                    <input
+                      id="c-name"
+                      type="text"
+                      name="name"
+                      placeholder="Full name"
+                      value={form.name}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+                  <div className="cc-field">
+                    <label htmlFor="c-org">Organisation *</label>
+                    <input
+                      id="c-org"
+                      type="text"
+                      name="org"
+                      placeholder="Company / Hospital"
+                      value={form.org}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="cc-form-row">
+                  <div className="cc-field">
+                    <label htmlFor="c-phone">Phone Number *</label>
+                    <input
+                      id="c-phone"
+                      type="tel"
+                      name="phone"
+                      placeholder="+91-XXXXXXXXXX"
+                      value={form.phone}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+                  <div className="cc-field">
+                    <label htmlFor="c-location">Location</label>
+                    <select id="c-location" name="location" value={form.location} onChange={handleChange}>
+                      <option>Patna, Bihar</option>
+                      <option>Ranchi, Jharkhand</option>
+                      <option>Jamshedpur / Dhanbad / Bokaro</option>
+                      <option>Other Bihar / Jharkhand Location</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="cc-field">
+                  <label htmlFor="c-service">Service Required</label>
+                  <select id="c-service" name="service" value={form.service} onChange={handleChange}>
                     <option value="">Select a workforce solution or service</option>
-                    {serviceOptionsList.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
+                    {serviceOptionsList.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
                       </option>
                     ))}
                   </select>
                 </div>
-              </div>
-              <div className="contact__form-group">
-                <label>Message / Requirements</label>
-                <textarea
-                  name="message"
-                  placeholder="Describe your roles, headcount needed, shift pattern and location…"
-                  value={form.message}
-                  onChange={handleChange}
-                  rows={5}
-                />
-              </div>
-              <button type="submit" className="btn-primary contact__form-btn">
-                Send Inquiry
-                <Icon icon="mdi:send" width={18} />
-              </button>
-              <p className="contact__form-note">
-                <Icon icon="mdi:shield-check-outline" width={14} />
-                Your details are only used to respond to your inquiry.
-              </p>
-            </form>
-          )}
-        </motion.div>
+
+                <div className="cc-field">
+                  <label htmlFor="c-msg">Requirements</label>
+                  <textarea
+                    id="c-msg"
+                    name="message"
+                    rows={4}
+                    placeholder="Describe roles, headcount needed, and shift timings…"
+                    value={form.message}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <button type="submit" className="btn-clean-lime cc-submit">
+                  <span>Send Staffing Inquiry</span>
+                  <Icon icon="lucide:arrow-right" width={16} />
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   )
 }
-

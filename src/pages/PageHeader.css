@@ -1,605 +1,364 @@
-/* ================= INNER PAGE HERO BANNER (CLEAN ARCHITECTURAL SPLIT) ================= */
+/* ================= CLEAN BENTO SUBPAGE HEADER ================= */
 
-.page-header {
-  position: relative;
-  background: radial-gradient(circle at 85% 20%, #133221 0%, #0a1b12 45%, #06100a 100%);
-  padding: 152px 0 76px;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(155, 222, 74, 0.18);
-  width: 100%;
-  box-sizing: border-box;
+.clean-ph {
+  padding: 16px 0 36px;
+  background-color: #ffffff;
 }
 
-.page-header__pattern {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(155, 222, 74, 0.09) 1.2px, transparent 1.2px);
-  background-size: 28px 28px;
-  opacity: 0.55;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.page-header__glow {
-  position: absolute;
-  top: -120px;
-  right: 8%;
-  width: 520px;
-  height: 420px;
-  background: radial-gradient(circle, rgba(155, 222, 74, 0.15) 0%, transparent 70%);
-  filter: blur(80px);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.page-header__glow-secondary {
-  position: absolute;
-  bottom: -140px;
-  left: -60px;
-  width: 420px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(45, 106, 79, 0.25) 0%, transparent 70%);
-  filter: blur(80px);
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Variant Accent Differentiation */
-.page-header--sectors {
-  background: linear-gradient(135deg, #07130d 0%, #0d2418 55%, #08180f 100%);
-}
-
-.page-header--about {
-  background: radial-gradient(circle at 78% 45%, #163724 0%, #08170f 55%, #06100a 100%);
-}
-
-.page-header--why-us {
-  background: linear-gradient(125deg, #06100a 0%, #0f2619 52%, #091a11 100%);
-}
-
-.page-header--contact {
-  background: radial-gradient(circle at 82% 35%, #143522 0%, #091910 55%, #06100a 100%);
-}
-
-/* Full Container Grid — Aligned with Navbar & Page Sections */
-.page-header__inner {
-  position: relative;
-  z-index: 10;
+.clean-ph__grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 52px;
-  align-items: center;
+  grid-template-columns: 7fr 5fr;
+  gap: 24px;
+  align-items: stretch;
 }
 
-.page-header__left {
+.clean-ph__left {
+  background-color: #f9fafb;
+  border: 1px solid #f3f4f6;
+  border-radius: 40px;
+  padding: 36px 40px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  text-align: left;
-  min-width: 0;
+  justify-content: center;
 }
 
-/* Breadcrumbs */
-.page-header__breadcrumbs {
+.clean-ph__crumbs {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  padding: 6px 14px;
-  border-radius: 50px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.breadcrumb-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.72);
-  transition: color 0.2s ease;
-}
-
-.breadcrumb-item:hover {
-  color: #9bde4a;
-}
-
-.breadcrumb-item--active {
-  color: #9bde4a;
-  font-weight: 600;
-}
-
-.breadcrumb-wrapper {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.breadcrumb-sep {
-  color: rgba(255, 255, 255, 0.35);
-}
-
-/* Badge (Stacked cleanly below breadcrumbs) */
-.page-header__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(155, 222, 74, 0.08);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(155, 222, 74, 0.32);
-  padding: 6px 15px;
-  border-radius: 50px;
+  color: #6b7280;
   margin-bottom: 18px;
 }
 
-.badge-dot {
-  width: 7px;
-  height: 7px;
-  background-color: #9bde4a;
-  border-radius: 50%;
-  box-shadow: 0 0 8px rgba(155, 222, 74, 0.75);
-}
-
-.badge-bar {
-  width: 2px;
-  height: 12px;
-  background-color: rgba(155, 222, 74, 0.7);
-}
-
-.badge-text {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* Title */
-.page-header__title {
-  font-family: var(--font-heading);
-  font-size: clamp(2.15rem, 4vw, 3.4rem);
-  font-weight: 800;
-  line-height: 1.14;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-  margin-bottom: 18px;
-}
-
-.title-highlight {
-  color: #9bde4a;
-  background: linear-gradient(120deg, #9bde4a 0%, #d4f794 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.page-header__subtitle {
-  font-size: 1.02rem;
-  color: rgba(255, 255, 255, 0.82);
-  line-height: 1.72;
-  max-width: 620px;
-}
-
-.page-header__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin-top: 26px;
-}
-
-.ph-btn-primary {
+.crumb-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background-color: #9bde4a;
-  color: #0b1a11;
-  padding: 12px 24px;
-  border-radius: 50px;
-  font-size: 0.88rem;
-  font-weight: 800;
-  transition: all 0.25s ease;
-  box-shadow: 0 6px 20px rgba(155, 222, 74, 0.28);
+  gap: 4px;
+  color: #6b7280;
 }
 
-.ph-btn-primary:hover {
-  background-color: #bbf06a;
-  transform: translateY(-2px);
+.crumb-link:hover {
+  color: #111827;
 }
 
-.ph-btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  padding: 11px 22px;
-  border-radius: 50px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  transition: all 0.25s ease;
-}
-
-.ph-btn-ghost:hover {
-  border-color: #9bde4a;
-  color: #9bde4a;
-  background: rgba(155, 222, 74, 0.08);
-}
-
-.ph-tag-chip {
+.crumb-sep-wrap {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(155, 222, 74, 0.25);
-  color: rgba(255, 255, 255, 0.9);
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-size: 0.78rem;
+}
+
+.crumb-active {
+  color: #111827;
   font-weight: 600;
 }
 
-/* ================= RIGHT VISUAL PANELS (NO RANDOM IMAGES — CLEAN UI CARDS) ================= */
+.clean-ph__badge {
+  margin-bottom: 16px;
+}
 
-.page-header__right {
-  width: 100%;
+.clean-ph__title {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 500;
+  color: #111827;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+.clean-ph__underline {
+  text-decoration: underline;
+  text-decoration-color: var(--brand-lime);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+
+.clean-ph__sub {
+  font-size: 0.98rem;
+  color: #4b5563;
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+.clean-ph__actions {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
 }
 
-/* Shared Dark Glass Panel */
-.ph-panel-card {
+.clean-ph__right {
+  display: flex;
+}
+
+/* Right Bento Variants */
+.cph-card {
   width: 100%;
-  max-width: 470px;
-  background: linear-gradient(145deg, rgba(22, 52, 36, 0.88) 0%, rgba(10, 24, 16, 0.94) 100%);
-  border: 1px solid rgba(155, 222, 74, 0.26);
-  border-radius: 24px;
-  padding: 26px;
-  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.42);
-  backdrop-filter: blur(14px);
+  border-radius: 40px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.ph-panel-head {
+.cph-card--dark {
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.cph-card--lime {
+  background-color: var(--brand-lime);
+  color: #111827;
+}
+
+.cph-card__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(155, 222, 74, 0.16);
 }
 
-.ph-panel-title {
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: #ffffff;
+.cph-card__title {
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-.ph-panel-pill {
-  font-size: 0.7rem;
+.cph-pill {
+  padding: 4px 11px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #9bde4a;
-  background: rgba(155, 222, 74, 0.12);
-  padding: 4px 10px;
-  border-radius: 50px;
 }
 
-/* 1. Services Hero: Capabilities Index List */
-.ph-index-list {
+.cph-pill--lime {
+  background: var(--brand-lime);
+  color: #111827;
+}
+
+.cph-pill--white {
+  background: rgba(255, 255, 255, 0.75);
+  color: #111827;
+}
+
+/* Services List inside Right Card */
+.cph-rows {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.ph-index-item {
+.cph-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.ph-index-num {
-  font-family: var(--font-heading);
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: #0b1a11;
-  background: #9bde4a;
-  width: 28px;
-  height: 28px;
+.cph-row-num {
+  width: 26px;
+  height: 26px;
   border-radius: 8px;
+  background: var(--brand-lime);
+  color: #111827;
+  font-size: 0.74rem;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.ph-index-item strong {
+.cph-row > div > strong {
   display: block;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: #ffffff;
-  font-weight: 700;
 }
 
-.ph-index-item span {
+.cph-row > div > span {
   display: block;
   font-size: 0.74rem;
-  color: rgba(255, 255, 255, 0.64);
+  color: #9ca3af;
 }
 
-/* 2. Sectors Hero: Regional Coverage & Industry Grid */
-.ph-sectors-grid {
+/* Sectors Chips inside Lime Card */
+.cph-sector-chips {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 14px;
 }
 
-.ph-sector-chip {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.ph-sector-chip-icon {
-  color: #9bde4a;
-  flex-shrink: 0;
-}
-
-.ph-region-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: rgba(155, 222, 74, 0.1);
-  border: 1px solid rgba(155, 222, 74, 0.28);
+.cph-chip {
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 14px;
+  padding: 9px 12px;
   font-size: 0.78rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-/* 3. About Hero: Official Crest & Enterprise Card */
-.ph-crest-top {
+  font-weight: 600;
+  color: #111827;
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding-bottom: 18px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid rgba(155, 222, 74, 0.18);
+  gap: 7px;
 }
 
-.ph-crest-logo {
-  width: 82px;
-  height: 82px;
+.cph-foot-bar {
+  background: #111827;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 11px 16px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* About Crest inside Dark Card */
+.cph-crest {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cph-crest img {
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
   object-fit: contain;
   flex-shrink: 0;
-  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5));
 }
 
-.ph-crest-name {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 5px;
-}
-
-.ph-crest-reg {
-  display: inline-block;
-  font-family: monospace;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #9bde4a;
-  background: rgba(155, 222, 74, 0.12);
-  padding: 3px 9px;
-  border-radius: 6px;
-}
-
-.ph-crest-meta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.ph-crest-stat {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 12px 14px;
-}
-
-.ph-crest-stat span {
-  display: block;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 3px;
-}
-
-.ph-crest-stat strong {
-  font-size: 0.84rem;
-  color: #ffffff;
-  font-weight: 700;
-}
-
-/* 4. Why Us Hero: Operational SLA Scorecard */
-.ph-sla-grid {
-  width: 100%;
-  max-width: 470px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-.ph-sla-card {
-  background: linear-gradient(145deg, rgba(22, 52, 36, 0.88) 0%, rgba(10, 24, 16, 0.94) 100%);
-  border: 1px solid rgba(155, 222, 74, 0.25);
-  border-radius: 18px;
-  padding: 20px 18px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
-}
-
-.ph-sla-val {
-  font-family: var(--font-heading);
-  font-size: 1.65rem;
-  font-weight: 800;
-  color: #9bde4a;
-  line-height: 1.1;
-  margin-bottom: 6px;
-}
-
-.ph-sla-label {
-  font-size: 0.84rem;
-  font-weight: 700;
+.cph-crest h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
   color: #ffffff;
   margin-bottom: 4px;
 }
 
-.ph-sla-sub {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.68);
-  line-height: 1.45;
+.cph-crest code {
+  font-size: 0.76rem;
+  color: var(--brand-lime);
+  background: rgba(155, 222, 74, 0.14);
+  padding: 3px 8px;
+  border-radius: 6px;
 }
 
-/* 5. Contact Hero: Direct Connect Panel */
-.ph-contact-desk {
+.cph-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cph-meta-box {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.cph-meta-box span {
+  display: block;
+  font-size: 0.68rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cph-meta-box strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* WhyUs 2x2 Metrics inside Lime Card */
+.cph-sla-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cph-sla-box {
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.cph-sla-box strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.cph-sla-box span {
+  display: block;
+  font-size: 0.76rem;
+  color: #374151;
+  font-weight: 500;
+}
+
+/* Contact Quick Links inside Dark Card */
+.cph-contact-links {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-.ph-desk-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #9bde4a;
-  margin-bottom: 2px;
-}
-
-.ph-desk-pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #9bde4a;
-  box-shadow: 0 0 10px #9bde4a;
-}
-
-.ph-desk-link {
+.cph-contact-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 16px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
   color: #ffffff;
-  transition: all 0.22s ease;
   width: 100%;
+  text-align: left;
+  transition: background-color 0.2s ease;
 }
 
-.ph-desk-link:hover {
-  border-color: #9bde4a;
-  background: rgba(155, 222, 74, 0.1);
-  transform: translateX(3px);
+.cph-contact-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
 }
 
-.ph-desk-link__left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.ph-desk-link__icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: rgba(155, 222, 74, 0.14);
-  color: #9bde4a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.ph-desk-link__icon--wa {
-  background: rgba(37, 211, 102, 0.16);
-  color: #25D366;
-}
-
-.ph-desk-link span {
+.cph-contact-btn span {
   display: block;
   font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.62);
+  color: #9ca3af;
 }
 
-.ph-desk-link strong {
+.cph-contact-btn strong {
   display: block;
   font-size: 0.88rem;
   color: #ffffff;
-  word-break: break-word;
 }
 
-/* ================= RESPONSIVE BREAKPOINTS ================= */
-
-@media (max-width: 1024px) {
-  .page-header__inner {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .page-header__right {
-    justify-content: flex-start;
-  }
-  .ph-panel-card,
-  .ph-sla-grid {
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 768px) {
-  .page-header {
-    padding: 118px 0 54px;
-  }
-  .page-header__title {
-    font-size: clamp(1.85rem, 7vw, 2.45rem);
-  }
-  .page-header__subtitle {
-    font-size: 0.94rem;
-  }
-  .ph-sla-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .ph-sectors-grid,
-  .ph-crest-meta {
+@media (max-width: 960px) {
+  .clean-ph__grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 480px) {
-  .ph-sla-grid {
+@media (max-width: 600px) {
+  .clean-ph__left,
+  .cph-card {
+    padding: 26px 20px;
+    border-radius: 28px;
+  }
+  .cph-sector-chips,
+  .cph-meta-grid,
+  .cph-sla-grid {
     grid-template-columns: 1fr;
   }
 }

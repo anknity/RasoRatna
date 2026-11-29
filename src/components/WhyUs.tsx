@@ -1,96 +1,65 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '@iconify/react'
-import { deliveryStages } from '../data/workforceData'
 import './WhyUs.css'
 
-const reasons = [
+const faqItems = [
   {
-    icon: 'mdi:account-search',
-    title: 'Flexible Sourcing',
-    desc: 'Staffing discussions based on your required roles and headcount — no rigid packages.',
+    q: 'How fast can you deploy staff after confirming requirements?',
+    a: 'For standard housekeeping, helper, or hospital non-clinical roles in Ranchi and Patna, mobilization begins within 3 to 7 business days once written scope and headcount are finalized.',
   },
   {
-    icon: 'mdi:headset',
-    title: 'Responsive Coordination',
-    desc: 'A single point of contact for requirement updates and deployment planning throughout.',
+    q: 'Do you support both temporary staffing and permanent hiring?',
+    a: 'Yes. We provide flexible contingent staffing for seasonal surges and rotational shifts, alongside structured screening and direct placement support for long-term operational roles.',
   },
   {
-    icon: 'mdi:file-sign',
-    title: 'Clear Written Terms',
-    desc: 'Written scope, rates, attendance process and payment terms confirmed before any deployment begins.',
+    q: 'How are daily attendance and billing verified?',
+    a: 'Attendance is verified daily against client biometric or supervisor-signed muster rolls by our single-point coordinator, and invoices are raised strictly against verified attendance.',
   },
   {
-    icon: 'mdi:map-marker-check',
-    title: 'Local Opportunity Focus',
-    desc: 'Seeking client and facility-management partnerships specifically in Patna, Bihar.',
+    q: 'How are PF, ESIC, and GST compliance handled?',
+    a: 'All statutory obligations, PF/ESIC applicability, payroll structure, and GST terms are confirmed clearly in writing according to agreed contract scope and applicable labor laws before work starts.',
   },
 ]
 
 export default function WhyUs() {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="why-us" className="why-us" ref={ref}>
-      <div className="container why-us__inner">
-        {/* Left */}
-        <motion.div
-          className="why-us__left"
-          initial={{ opacity: 0, x: -40 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="section-label">Why Work With Us?</div>
-          <h2 className="section-title why-us__title">
-            Why <span className="text-lime">SHREE RaSo RATNA</span>
-            <br />is the Right Partner
-          </h2>
-          <p className="why-us__desc">
-            Our goal is to build long-term service relationships through clear communication, reliable coordination and agreed service standards. We engage transparently — writing down every scope, term and responsibility before work begins.
-          </p>
-          <div style={{ marginTop: '24px' }}>
-            <Link to="/why-us" className="btn-explore">
-              <span>Compare Our Advantages</span>
-              <Icon icon="lucide:arrow-right" width={18} />
+    <section id="why-us" className="faq-clean">
+      <div className="container faq-clean__wrap">
+        <div className="faq-clean__head">
+          <h2>Have Questions?</h2>
+          <p>
+            Clear answers on our staffing workflow, deployment timelines, and compliance.{' '}
+            <Link to="/why-us" className="faq-clean__more">
+              Compare our standards →
             </Link>
-          </div>
+          </p>
+        </div>
 
-          <div className="why-us__process">
-            {deliveryStages.map((step) => (
-              <div key={step.step} className="why-us__step">
-                <div className="why-us__step-num">{step.step}</div>
-                <div>
-                  <div className="why-us__step-title">{step.title}</div>
-                  <div className="why-us__step-desc">{step.desc}</div>
-                </div>
+        <div className="faq-clean__list">
+          {faqItems.map((item, idx) => {
+            const isOpen = openIndex === idx
+            return (
+              <div key={item.q} className="faq-clean__item">
+                <button
+                  type="button"
+                  className="faq-clean__trigger"
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                >
+                  <span>{item.q}</span>
+                  <span className={`faq-clean__plus ${isOpen ? 'faq-clean__plus--open' : ''}`}>
+                    <Icon icon="lucide:plus" width={18} />
+                  </span>
+                </button>
+                {isOpen && <div className="faq-clean__answer">{item.a}</div>}
               </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Right — cards */}
-        <div className="why-us__cards">
-          {reasons.map((r, i) => (
-            <motion.div
-              key={r.title}
-              className="why-us__card"
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.15 + i * 0.1 }}
-              whileHover={{ scale: 1.02 }}
-            >
-              <div className="why-us__card-icon">
-                <Icon icon={r.icon} width={26} />
-              </div>
-              <h3 className="why-us__card-title">{r.title}</h3>
-              <p className="why-us__card-desc">{r.desc}</p>
-            </motion.div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
   )
 }
-

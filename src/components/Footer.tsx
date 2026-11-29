@@ -1,123 +1,96 @@
+import { FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '@iconify/react'
 import './Footer.css'
 
-const navLinks = [
-  { label: 'Home', path: '/' },
-  { label: 'Services', path: '/services' },
-  { label: 'Sectors', path: '/sectors' },
-  { label: 'About Us', path: '/about' },
-  { label: 'Why Us', path: '/why-us' },
-  { label: 'Contact', path: '/contact' },
-]
-
-const servicesList = [
-  { label: 'Contingent & Permanent Staffing', path: '/services' },
-  { label: 'Managed Workforce Coordination', path: '/services' },
-  { label: 'Housekeeping & Sanitation', path: '/services' },
-  { label: 'Non-Clinical Hospital Support', path: '/services' },
-  { label: 'Office, Warehouse & Site Support', path: '/services' },
-]
-
 export default function Footer() {
+  const [quickEmail, setQuickEmail] = useState('')
+  const [subscribed, setSubscribed] = useState(false)
+
+  const handleQuickInquiry = (e: FormEvent) => {
+    e.preventDefault()
+    if (!quickEmail.trim()) return
+    const subject = encodeURIComponent('Staffing Inquiry — SHREE RaSo RATNA')
+    const body = encodeURIComponent(
+      `Hello SHREE RaSo RATNA team,\n\nPlease share your staffing services brochure and discuss our manpower requirements.\nReply email: ${quickEmail}`
+    )
+    window.location.href = `mailto:Shreerasoratna@gmail.com?subject=${subject}&body=${body}`
+    setSubscribed(true)
+    setQuickEmail('')
+  }
+
   return (
     <footer className="site-footer">
       <div className="container">
-        {/* Main 4-Column Grid: Clean & Uncongested */}
-        <div className="site-footer__grid">
-          {/* Col 1: Brand & Registration */}
-          <div className="site-footer__col site-footer__col--brand">
-            <Link to="/" className="site-footer__logo">
-              <img
-                src="/images/logo.png"
-                alt="SHREE RaSo RATNA Logo"
-                className="site-footer__logo-img"
-              />
-              <div className="site-footer__logo-text">
-                <span className="logo-name">SHREE RaSo RATNA</span>
-                <span className="logo-tagline">Manpower & Workforce Solutions</span>
-              </div>
-            </Link>
-            <p className="site-footer__about">
-              Registered Micro Enterprise (UDYAM-JH20-0143778) under the Ministry of MSME, Government of India. Providing reliable manpower supply and workforce staffing support across Bihar & Jharkhand.
-            </p>
-            <div className="site-footer__meta-list">
-              <div className="meta-item">
-                <Icon icon="lucide:map-pin" width={16} className="meta-icon" />
-                <span>C1, Motil Apt, Kanke Rd, Ranchi – 834008</span>
-              </div>
-              <div className="meta-item">
-                <Icon icon="lucide:phone" width={16} className="meta-icon" />
+        <div className="site-footer__card">
+          {/* Upper Row: Tag + Direct Staffing Inquiry */}
+          <div className="site-footer__top">
+            <div className="site-footer__info-col">
+              <span className="site-footer__pill">UDYAM-JH20-0143778</span>
+              <p className="site-footer__address">
+                Registered Micro Enterprise (Ministry of MSME, Govt. of India)
+                <br />
+                C1, Motil Apartment, Kanke Road, Gandhinagar, Ranchi – 834008 · Serving Patna &amp; Ranchi
+              </p>
+              <div className="site-footer__contact-row">
                 <a href="tel:+919870418329">+91-9870418329</a>
-              </div>
-              <div className="meta-item">
-                <Icon icon="lucide:mail" width={16} className="meta-icon" />
+                <span>·</span>
                 <a href="mailto:Shreerasoratna@gmail.com">Shreerasoratna@gmail.com</a>
               </div>
             </div>
+
+            <div className="site-footer__form-col">
+              <h3 className="site-footer__heading">
+                Share your email to receive our workforce scope &amp; deployment quotation.
+              </h3>
+              <form className="site-footer__input-row" onSubmit={handleQuickInquiry}>
+                <input
+                  type="email"
+                  required
+                  value={quickEmail}
+                  onChange={(e) => setQuickEmail(e.target.value)}
+                  placeholder={subscribed ? 'Opening email client…' : 'Work email address'}
+                  className="site-footer__input"
+                />
+                <button type="submit" className="site-footer__submit">
+                  <span>Connect</span>
+                  <Icon icon="lucide:arrow-right" width={14} />
+                </button>
+              </form>
+            </div>
           </div>
 
-          {/* Col 2: Quick Links */}
-          <div className="site-footer__col">
-            <h4 className="site-footer__heading">Quick Links</h4>
-            <ul className="site-footer__links">
-              {navLinks.map((item) => (
-                <li key={item.label}>
-                  <Link to={item.path} className="site-footer__link">
-                    <Icon icon="lucide:chevron-right" width={14} className="link-arrow" />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 3: Our Services */}
-          <div className="site-footer__col">
-            <h4 className="site-footer__heading">Our Services</h4>
-            <ul className="site-footer__links">
-              {servicesList.map((svc) => (
-                <li key={svc.label}>
-                  <Link to={svc.path} className="site-footer__link">
-                    <Icon icon="lucide:chevron-right" width={14} className="link-arrow" />
-                    <span>{svc.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 4: Get in Touch & Direct Action */}
-          <div className="site-footer__col site-footer__col--action">
-            <h4 className="site-footer__heading">Get in Touch</h4>
-            <p className="site-footer__action-text">
-              Have workforce requirements for your hospital, facility, office, or warehouse? Discuss roles and headcount directly with us.
+          {/* Bottom Bar */}
+          <div className="site-footer__bottom">
+            <p className="site-footer__copy">
+              © {new Date().getFullYear()} SHREE RaSo RATNA. All rights reserved.
             </p>
-            <div className="site-footer__btn-group">
-              <Link to="/contact" className="btn-footer-cta">
-                <span>Request Staffing</span>
-                <Icon icon="lucide:arrow-right" width={16} />
-              </Link>
+
+            <Link to="/" className="site-footer__brand">
+              <img
+                src="/images/logo.png"
+                alt="SHREE RaSo RATNA Logo"
+                className="site-footer__logo"
+              />
+              <span>SHREE RaSo RATNA</span>
+            </Link>
+
+            <div className="site-footer__links">
+              <Link to="/services">Services</Link>
+              <Link to="/sectors">Sectors</Link>
+              <Link to="/about">About</Link>
               <a
                 href="https://wa.me/919870418329"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-footer-whatsapp"
               >
-                <Icon icon="mdi:whatsapp" width={18} />
-                <span>Chat on WhatsApp</span>
+                WhatsApp
               </a>
             </div>
           </div>
-        </div>
 
-        {/* Bottom Bar: Clean single-line layout */}
-        <div className="site-footer__bottom">
-          <p className="site-footer__copyright">
-            © {new Date().getFullYear()} SHREE RaSo RATNA · Udyam Reg: UDYAM-JH20-0143778 · All rights reserved.
-          </p>
           <p className="site-footer__disclaimer">
-            Services subject to agreed scope, client requirements & statutory compliance.
+            Services subject to agreed written scope, client requirements, and applicable statutory compliance.
           </p>
         </div>
       </div>

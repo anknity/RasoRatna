@@ -10,7 +10,6 @@ const navLinks = [
   { label: 'Sectors', path: '/sectors' },
   { label: 'About Us', path: '/about' },
   { label: 'Why Us', path: '/why-us' },
-  { label: 'Contact', path: '/contact' },
 ]
 
 export default function Navbar() {
@@ -18,98 +17,56 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30)
+    const onScroll = () => setScrolled(window.scrollY > 16)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
-    <header className={`navbar-wrapper ${scrolled ? 'navbar-wrapper--scrolled' : ''}`}>
-      {/* Top Info Bar matching reference image */}
-      <div className="topbar">
-        <div className="container topbar__inner">
-          <div className="topbar__contacts">
-            <a href="tel:+919870418329" className="topbar__item">
-              <Icon icon="lucide:phone" width={13} />
-              <span>+91-9870418329</span>
-            </a>
-            <a href="mailto:Shreerasoratna@gmail.com" className="topbar__item">
-              <Icon icon="lucide:mail" width={13} />
-              <span>Shreerasoratna@gmail.com</span>
-            </a>
-            <div className="topbar__item topbar__item--address">
-              <Icon icon="lucide:map-pin" width={13} />
-              <span>C1, Motil Apt, Kanke Rd, Ranchi · Patna, Bihar</span>
-            </div>
+    <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
+      <nav className="container site-nav">
+        <Link to="/" className="brand-logo" onClick={() => setMobileOpen(false)}>
+          <img
+            src="/images/logo.png"
+            alt="SHREE RaSo RATNA Logo"
+            className="brand-logo__img"
+          />
+          <div className="brand-logo__text">
+            <span className="brand-name">SHREE RaSo RATNA</span>
+            <span className="brand-sub">Workforce Solutions</span>
           </div>
+        </Link>
 
-          <div className="topbar__social-pill">
-            <a
-              href="https://wa.me/919870418329"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
+        <div className="nav-menu">
+          {navLinks.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === '/'}
+              className={({ isActive }) =>
+                `nav-item ${isActive ? 'nav-item--active' : ''}`
+              }
             >
-              <Icon icon="mdi:whatsapp" width={14} />
-            </a>
-            <a href="mailto:Shreerasoratna@gmail.com" aria-label="Email">
-              <Icon icon="mdi:email" width={14} />
-            </a>
-            <a href="tel:+919870418329" aria-label="Phone">
-              <Icon icon="mdi:phone" width={14} />
-            </a>
-          </div>
+              {item.label}
+            </NavLink>
+          ))}
         </div>
-      </div>
 
-      {/* Main Navigation Bar */}
-      <nav className="main-nav">
-        <div className="container main-nav__inner">
-          {/* Official Circular Brand Logo */}
-          <Link to="/" className="brand-logo" onClick={() => setMobileOpen(false)}>
-            <img
-              src="/images/logo.png"
-              alt="SHREE RaSo RATNA Logo"
-              className="brand-logo__img"
-            />
-            <div className="brand-logo__titles">
-              <span className="brand-name">SHREE RaSo RATNA</span>
-              <span className="brand-sub">Manpower & Workforce</span>
-            </div>
+        <div className="nav-actions">
+          <Link to="/contact" className="btn-nav-contact">
+            Contact Us
           </Link>
-
-          {/* Center Links */}
-          <div className="nav-menu">
-            {navLinks.map((item) => (
-              <NavLink
-                key={item.label}
-                to={item.path}
-                className={({ isActive }) =>
-                  `nav-item ${isActive ? 'nav-item--active' : ''}`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </div>
-
-          {/* Right CTA Button: Dark Green Pill */}
-          <div className="nav-actions">
-            <Link to="/contact" className="btn-get-quote">
-              Get A Quote
-            </Link>
-            <button
-              className="nav-mobile-toggle"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle navigation"
-            >
-              <Icon icon={mobileOpen ? 'lucide:x' : 'lucide:menu'} width={22} />
-            </button>
-          </div>
+          <button
+            type="button"
+            className="nav-mobile-toggle"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle navigation"
+          >
+            <Icon icon={mobileOpen ? 'lucide:x' : 'lucide:menu'} width={22} />
+          </button>
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -117,13 +74,14 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
           >
             <div className="mobile-drawer__links">
               {navLinks.map((item) => (
                 <NavLink
-                  key={item.label}
+                  key={item.path}
                   to={item.path}
+                  end={item.path === '/'}
                   className={({ isActive }) =>
                     `mobile-nav-item ${isActive ? 'mobile-nav-item--active' : ''}`
                   }
@@ -134,10 +92,10 @@ export default function Navbar() {
               ))}
               <Link
                 to="/contact"
-                className="btn-get-quote btn-get-quote--mobile"
+                className="btn-nav-contact btn-nav-contact--mobile"
                 onClick={() => setMobileOpen(false)}
               >
-                Get A Quote
+                Contact Us
               </Link>
             </div>
           </motion.div>
