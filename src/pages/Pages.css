@@ -151,6 +151,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
+  display: block;
 }
 
 .clean-detail-badge {
@@ -271,13 +273,18 @@
 
 .sector-full-card__img {
   position: relative;
-  height: 210px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .sector-full-card__img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
+  display: block;
 }
 
 .sector-full-card__body {

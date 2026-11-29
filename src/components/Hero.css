@@ -167,10 +167,12 @@
 }
 
 .hero-media-card__img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 22%;
 }
 
 .hero-float-leaders {
@@ -360,9 +362,13 @@
   .hero-bento__grid {
     grid-template-columns: 1fr;
   }
-  .hero-lime-card,
+  .hero-lime-card {
+    min-height: 440px;
+  }
   .hero-media-card {
-    min-height: 460px;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16 / 10;
   }
 }
 
@@ -370,19 +376,29 @@
   .hero-lime-card {
     border-radius: 28px;
     padding: 36px 22px 26px;
-    min-height: 430px;
+    min-height: 400px;
   }
   .hero-media-card {
     border-radius: 28px;
-    min-height: 400px;
+    aspect-ratio: 4 / 3.6;
+  }
+  .hero-float-leaders {
+    top: 14px;
+    left: 14px;
+    padding: 8px 10px;
+  }
+  .hero-float-shield {
+    top: 14px;
+    right: 14px;
   }
   .hero-float-tag {
     display: none;
   }
   .hero-float-summary {
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    padding: 12px 14px;
     max-width: none;
   }
 }
