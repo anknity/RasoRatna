@@ -14,10 +14,10 @@ function sha256Equal(a, b) {
 }
 
 export function verifyAdminCredentials(username, password) {
-  const expectedUser = process.env.ADMIN_USER || 'shreeraso_admin'
+  const expectedUser = process.env.ADMIN_USER
   const expectedPass = process.env.ADMIN_PASS
-  if (!expectedPass) {
-    throw new Error('ADMIN_PASS environment variable is not configured.')
+  if (!expectedUser || !expectedPass) {
+    throw new Error('ADMIN_USER / ADMIN_PASS environment variables are not configured.')
   }
   return sha256Equal(String(username).trim(), expectedUser) && sha256Equal(password, expectedPass)
 }

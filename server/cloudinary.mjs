@@ -86,7 +86,7 @@ export async function uploadResumeToCloudinary({ filename, mimeType, base64 }) {
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME.trim()
   const apiKey = process.env.CLOUDINARY_API_KEY.trim()
   const apiSecret = process.env.CLOUDINARY_API_SECRET.trim()
-  const folder = (process.env.CLOUDINARY_UPLOAD_FOLDER || 'shree-ratna/resumes').trim()
+  const folder = (process.env.CLOUDINARY_UPLOAD_FOLDER || 'uploads').trim()
   const timestamp = Math.floor(Date.now() / 1000)
   const publicId = `${sanitizeBaseName(filename)}-${Date.now()}.${ext}`
 

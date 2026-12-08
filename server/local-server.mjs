@@ -69,6 +69,6 @@ server.listen(PORT, '127.0.0.1', async () => {
   ])
 
   console.log(
-    `[shree-ratna-api] Admin panel ready -> http://127.0.0.1:5173/admin (ID: ${process.env.ADMIN_USER || 'shreeraso_admin'})`
+    `[shree-ratna-api] Admin panel ready -> http://127.0.0.1:5173/admin (ID: ${process.env.ADMIN_USER || '(unset)'})`
   )
 })

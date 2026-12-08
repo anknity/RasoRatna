@@ -24,7 +24,7 @@ function getClientPromise() {
 
 export async function getDb() {
   const client = await getClientPromise()
-  const dbName = process.env.MONGODB_DB || 'shree_ratna'
+  const dbName = process.env.MONGODB_DB?.trim() || 'primary_db'
   const db = client.db(dbName)
 
   if (!indexesReady) {
