@@ -39,6 +39,9 @@ export interface JobSeekerFormState {
 
   // Section 5: Documents
   resumeLink: string
+  resumeFileUrl: string
+  resumeFileName: string
+  resumeCloudinaryId: string
 
   // Section 6: Consent & Declaration (never pre-ticked)
   consentAccurate: boolean
@@ -48,12 +51,8 @@ export interface JobSeekerFormState {
   dataRightsNote: string
 }
 
-/**
- * MongoDB collection document structure (`candidates`) matching both
- * detailed 6-section form fields and the Suggested Candidate Database Columns.
- */
 export interface MongoCandidateDocument {
-  // Top-level summary fields for quick table queries & indexing
+  registrationId?: string
   candidateName: string
   mobile: string
   whatsapp: string
@@ -73,8 +72,6 @@ export interface MongoCandidateDocument {
   }
   status: CandidateStatus
   notes: string
-
-  // Structured sub-documents for full candidate profile
   personal: {
     fullName: string
     fatherOrGuardianName: string
@@ -112,6 +109,9 @@ export interface MongoCandidateDocument {
   }
   documents: {
     resumeLink: string
+    resumeFileUrl: string
+    resumeFileName: string
+    resumeCloudinaryId: string
   }
   dataRightsNote: string
 }
@@ -121,6 +121,13 @@ export interface RegistrationSubmitResult {
   registrationId: string
   document: MongoCandidateDocument
   endpoint: string
+}
+
+export interface ResumeUploadResult {
+  url: string
+  publicId: string
+  fileName: string
+  bytes: number
 }
 
 export const INITIAL_JOB_SEEKER_FORM: JobSeekerFormState = {
@@ -157,12 +164,62 @@ export const INITIAL_JOB_SEEKER_FORM: JobSeekerFormState = {
   expectedJoiningTime: '',
 
   resumeLink: '',
+  resumeFileUrl: '',
+  resumeFileName: '',
+  resumeCloudinaryId: '',
 
   consentAccurate: false,
   consentContact: false,
   consentNoGuarantee: false,
   consentShareEmployer: false,
   dataRightsNote: '',
+}
+
+function getApiBase(): string {
+  const viteEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+  return (viteEnv?.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '')
+}
+
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer)
+  let binary = ''
+  const chunk = 0x8000
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk))
+  }
+  return btoa(binary)
+}
+
+export async function uploadResumeFile(file: File): Promise<ResumeUploadResult> {
+  const ext = file.name.split('.').pop()?.toLowerCase() || ''
+  if (!['pdf', 'doc', 'docx'].includes(ext)) {
+    throw new Error('Only PDF, DOC, or DOCX files are allowed for resume upload.')
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error('Resume file size must be 5 MB or less.')
+  }
+
+  const base64 = arrayBufferToBase64(await file.arrayBuffer())
+  const res = await fetch(`${getApiBase()}/api/upload-resume`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      filename: file.name,
+      mimeType: file.type || 'application/octet-stream',
+      base64,
+    }),
+  })
+
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    throw new Error(data?.message || `Resume upload failed (HTTP ${res.status}).`)
+  }
+  return {
+    url: String(data.url),
+    publicId: String(data.publicId),
+    fileName: String(data.fileName || file.name),
+    bytes: Number(data.bytes || file.size),
+  }
 }
 
 export function buildMongoCandidatePayload(form: JobSeekerFormState): MongoCandidateDocument {
@@ -232,58 +289,36 @@ export function buildMongoCandidatePayload(form: JobSeekerFormState): MongoCandi
     },
     documents: {
       resumeLink: form.resumeLink.trim(),
+      resumeFileUrl: form.resumeFileUrl.trim(),
+      resumeFileName: form.resumeFileName.trim(),
+      resumeCloudinaryId: form.resumeCloudinaryId.trim(),
     },
     dataRightsNote: form.dataRightsNote.trim(),
   }
 }
 
-/**
- * Submits candidate registration JSON to MongoDB-backed REST endpoint when available.
- * Set `VITE_CANDIDATE_API_URL` (e.g. `https://api.yourdomain.com/api/candidates/register`)
- * when your Node/Express/Fastify + MongoDB backend is deployed.
- */
 export async function submitCandidateRegistration(
   form: JobSeekerFormState
 ): Promise<RegistrationSubmitResult> {
   const document = buildMongoCandidatePayload(form)
   const viteEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env
   const configuredUrl = viteEnv?.VITE_CANDIDATE_API_URL?.trim()
-  const endpoint = configuredUrl || '/api/candidates/register'
+  const endpoint = configuredUrl || `${getApiBase()}/api/candidates/register`
 
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(document),
-    })
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(document),
+  })
 
-    if (res.ok) {
-      const data = await res.json().catch(() => ({}))
-      const registrationId =
-        data?.registrationId || data?.id || data?._id || `SRR-${Date.now().toString(36).toUpperCase()}`
-      return {
-        savedToDatabase: true,
-        registrationId: String(registrationId),
-        document,
-        endpoint,
-      }
-    }
-
-    // If a custom MongoDB endpoint was explicitly configured and returned an error, surface it clearly.
-    if (configuredUrl) {
-      const errBody = await res.json().catch(() => ({}))
-      throw new Error(errBody?.message || `Server returned HTTP ${res.status}`)
-    }
-  } catch (err) {
-    if (configuredUrl) {
-      throw err instanceof Error ? err : new Error('Failed to reach candidate registration API.')
-    }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    throw new Error(data?.message || `Unable to submit registration (HTTP ${res.status}).`)
   }
 
-  // Fallback when running as a static frontend before MongoDB API is wired
   return {
-    savedToDatabase: false,
-    registrationId: `SRR-DRAFT-${Date.now().toString(36).toUpperCase()}`,
+    savedToDatabase: true,
+    registrationId: String(data.registrationId || `SRR-${Date.now().toString(36).toUpperCase()}`),
     document,
     endpoint,
   }

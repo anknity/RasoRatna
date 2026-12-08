@@ -21,6 +21,7 @@ import {
   JobSeekerFormState,
   RegistrationSubmitResult,
   submitCandidateRegistration,
+  uploadResumeFile,
 } from '../services/candidateRegistration'
 import '../components/Contact.css'
 import './Pages.css'
@@ -50,6 +51,8 @@ export default function CareersPage() {
   const [form, setForm] = useState<JobSeekerFormState>(INITIAL_JOB_SEEKER_FORM)
   const [errors, setErrors] = useState<FormErrors>({})
   const [submitting, setSubmitting] = useState(false)
+  const [uploadingResume, setUploadingResume] = useState(false)
+  const [resumeError, setResumeError] = useState('')
   const [result, setResult] = useState<RegistrationSubmitResult | null>(null)
 
   const requiredChecksCompleted = useMemo(() => {
@@ -202,8 +205,34 @@ export default function CareersPage() {
       `Preferred Work Locations: ${doc.preferredLocation.join(', ')}\n` +
       `Experience: ${doc.experience}\n` +
       `Joining Time: ${doc.workHistory.expectedJoiningTime}\n` +
-      `Expected Salary: ${doc.salaryExpectation || 'Not specified'}\n`
+      `Expected Salary: ${doc.salaryExpectation || 'Not specified'}\n` +
+      (doc.documents.resumeFileUrl
+        ? `Resume Document: ${doc.documents.resumeFileUrl}\n`
+        : doc.documents.resumeLink
+          ? `Resume Link: ${doc.documents.resumeLink}\n`
+          : '')
     )
+  }
+
+  const handleResumeChange = async (file?: File | null) => {
+    if (!file) return
+    setResumeError('')
+    setUploadingResume(true)
+    try {
+      const up = await uploadResumeFile(file)
+      setForm((prev) => ({
+        ...prev,
+        resumeFileUrl: up.url,
+        resumeFileName: up.fileName,
+        resumeCloudinaryId: up.publicId,
+      }))
+    } catch (err) {
+      setResumeError(
+        err instanceof Error ? err.message : 'Unable to upload resume file right now.'
+      )
+    } finally {
+      setUploadingResume(false)
+    }
   }
 
   const handleShareWhatsApp = () => {
@@ -1026,11 +1055,79 @@ export default function CareersPage() {
                       </span>
                     </div>
 
+                    <div className="cc-field">
+                      <label htmlFor="resumeUpload">
+                        27A. Upload Resume / CV Document (PDF, DOC, DOCX · Max 5 MB)
+                      </label>
+                      {form.resumeFileUrl ? (
+                        <div className="cr-uploaded-box">
+                          <div className="cr-uploaded-meta">
+                            <Icon icon="lucide:file-check-2" width={19} />
+                            <div>
+                              <strong>{form.resumeFileName || 'Uploaded Resume'}</strong>
+                              <span>Stored securely in Cloudinary</span>
+                            </div>
+                          </div>
+                          <div className="cr-uploaded-actions">
+                            <a
+                              href={form.resumeFileUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="cr-upload-link"
+                            >
+                              View File
+                            </a>
+                            <button
+                              type="button"
+                              className="cr-upload-remove"
+                              onClick={() =>
+                                setForm((prev) => ({
+                                  ...prev,
+                                  resumeFileUrl: '',
+                                  resumeFileName: '',
+                                  resumeCloudinaryId: '',
+                                }))
+                              }
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <label
+                          htmlFor="resumeUpload"
+                          className={`cr-upload-drop ${uploadingResume ? 'cr-upload-drop--busy' : ''}`}
+                        >
+                          <input
+                            id="resumeUpload"
+                            type="file"
+                            accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                            disabled={uploadingResume}
+                            onChange={(e) => {
+                              const picked = e.target.files?.[0]
+                              e.target.value = ''
+                              handleResumeChange(picked)
+                            }}
+                          />
+                          <Icon icon="lucide:upload-cloud" width={22} />
+                          <div>
+                            <strong>
+                              {uploadingResume
+                                ? 'Uploading resume to Cloudinary…'
+                                : 'Click to upload Resume / CV (Optional)'}
+                            </strong>
+                            <span>PDF, DOC, or DOCX up to 5 MB</span>
+                          </div>
+                        </label>
+                      )}
+                      {resumeError && <span className="cr-error-text">{resumeError}</span>}
+                    </div>
+
                     <div
                       id="field-resumeLink"
                       className={`cc-field ${errors.resumeLink ? 'cr-field--error' : ''}`}
                     >
-                      <label htmlFor="resumeLink">27. Resume / CV Link (Optional)</label>
+                      <label htmlFor="resumeLink">27B. Or Share Resume / CV Link (Optional)</label>
                       <input
                         id="resumeLink"
                         type="url"

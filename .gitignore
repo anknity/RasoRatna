@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
+.netlify
 
 # Editor directories and files
 .vscode/*
@@ -25,3 +29,4 @@ dist-ssr
 
 # TypeScript
 tsconfig.tsbuildinfo
+

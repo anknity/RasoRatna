@@ -313,6 +313,108 @@
   color: #d97706;
 }
 
+/* Cloudinary Resume Upload Box */
+.cr-upload-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1.5px dashed #cbd5e1;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.cr-upload-drop:hover {
+  border-color: #111827;
+  background: #f4fce8;
+}
+
+.cr-upload-drop--busy {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.cr-upload-drop input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.cr-upload-drop strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.cr-upload-drop span {
+  display: block;
+  font-size: 0.74rem;
+  color: #6b7280;
+}
+
+.cr-uploaded-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: #f4fce8;
+  border: 1px solid #9bde4a;
+}
+
+.cr-uploaded-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #111827;
+}
+
+.cr-uploaded-meta strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.cr-uploaded-meta span {
+  display: block;
+  font-size: 0.72rem;
+  color: #3f6212;
+}
+
+.cr-uploaded-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cr-upload-link,
+.cr-upload-remove {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.cr-upload-link {
+  background: #111827;
+  color: var(--brand-lime);
+}
+
+.cr-upload-remove {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #b91c1c;
+}
+
 /* Privacy Notice Box */
 .cr-privacy-box {
   background: #ffffff;

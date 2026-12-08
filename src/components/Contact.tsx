@@ -1,6 +1,7 @@
 import { useState, FormEvent } from 'react'
 import { Icon } from '@iconify/react'
 import { serviceOptionsList } from '../data/workforceData'
+import { submitClientInquiry } from '../services/inquiriesService'
 import './Contact.css'
 
 export default function Contact() {
@@ -13,21 +14,38 @@ export default function Contact() {
     message: '',
   })
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [inquiryId, setInquiryId] = useState('')
+  const [errMsg, setErrMsg] = useState('')
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     setForm({ ...form, [e.target.name]: e.target.value })
+    if (errMsg) setErrMsg('')
   }
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`Staffing Inquiry from ${form.name} – ${form.org}`)
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nOrganisation: ${form.org}\nPhone: ${form.phone}\nLocation: ${form.location}\nService Required: ${form.service}\n\nMessage:\n${form.message}`
-    )
-    window.location.href = `mailto:Shreerasoratna@gmail.com?subject=${subject}&body=${body}`
-    setSent(true)
+    setSending(true)
+    setErrMsg('')
+    try {
+      const res = await submitClientInquiry({
+        source: 'home-contact',
+        contactPerson: form.name,
+        companyName: form.org,
+        phone: form.phone,
+        location: form.location,
+        sector: form.service,
+        notes: form.message,
+      })
+      setInquiryId(res.inquiryId)
+      setSent(true)
+    } catch (err) {
+      setErrMsg(err instanceof Error ? err.message : 'Could not send inquiry right now.')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -120,8 +138,10 @@ export default function Contact() {
             {sent ? (
               <div className="cc-success">
                 <Icon icon="lucide:check-circle-2" width={42} />
-                <h3>Opening your email client…</h3>
-                <p>Send the pre-filled inquiry to Shreerasoratna@gmail.com and our coordinator will reply shortly.</p>
+                <h3>Inquiry Received!</h3>
+                <p>
+                  Reference ID: <strong>{inquiryId}</strong>. Our Ranchi &amp; Patna coordinator will contact you shortly.
+                </p>
                 <button type="button" className="btn-clean-outline" onClick={() => setSent(false)}>
                   Send Another Inquiry
                 </button>
@@ -132,6 +152,22 @@ export default function Contact() {
                   <h3>Quick Staffing Inquiry</h3>
                   <span>Written scope &amp; rates confirmed upfront</span>
                 </div>
+                {errMsg && (
+                  <div
+                    role="alert"
+                    style={{
+                      background: '#fef2f2',
+                      border: '1px solid #fecaca',
+                      color: '#991b1b',
+                      borderRadius: '12px',
+                      padding: '10px 14px',
+                      fontSize: '0.82rem',
+                      fontWeight: 600,
+                    }}
+                  >
+                    {errMsg}
+                  </div>
+                )}
 
                 <div className="cc-form-row">
                   <div className="cc-field">
@@ -208,8 +244,8 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="btn-clean-lime cc-submit">
-                  <span>Send Staffing Inquiry</span>
+                <button type="submit" className="btn-clean-lime cc-submit" disabled={sending}>
+                  <span>{sending ? 'Sending Inquiry…' : 'Send Staffing Inquiry'}</span>
                   <Icon icon="lucide:arrow-right" width={16} />
                 </button>
               </form>

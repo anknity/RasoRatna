@@ -5,12 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "node server/local-server.mjs",
+    "dev:full": "node server/dev.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
     "@iconify/react": "^5.0.2",
+    "dotenv": "^18.0.10",
     "framer-motion": "^11.11.17",
+    "mongodb": "^7.10.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.5",

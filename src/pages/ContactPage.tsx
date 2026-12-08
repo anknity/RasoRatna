@@ -1,6 +1,7 @@
 import { useState, FormEvent } from 'react'
 import { Icon } from '@iconify/react'
 import PageHeader from './PageHeader'
+import { submitClientInquiry } from '../services/inquiriesService'
 import '../components/Contact.css'
 import './Pages.css'
 
@@ -20,20 +21,42 @@ export default function ContactPage() {
   })
 
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [inquiryId, setInquiryId] = useState('')
+  const [errorMsg, setErrorMsg] = useState('')
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
+    if (errorMsg) setErrorMsg('')
   }
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
+    setSubmitting(true)
+    setErrorMsg('')
+    try {
+      const res = await submitClientInquiry({
+        source: 'contact-page',
+        ...formData,
+      })
+      setInquiryId(res.inquiryId)
+      setSubmitted(true)
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to submit inquiry right now.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const handleEmailFallback = () => {
     const subject = encodeURIComponent(
       `Staffing Requirement - ${formData.companyName || 'New Client'} (${formData.engagementModel})`
     )
     const body = encodeURIComponent(
-      `Company Name: ${formData.companyName}\n` +
+      `Inquiry ID: ${inquiryId || 'Draft'}\n` +
+        `Company Name: ${formData.companyName}\n` +
         `Contact Person: ${formData.contactPerson}\n` +
         `Phone: ${formData.phone}\n` +
         `Email: ${formData.email}\n` +
@@ -46,7 +69,6 @@ export default function ContactPage() {
         `Requirements:\n${formData.notes}\n`
     )
     window.open(`mailto:Shreerasoratna@gmail.com?subject=${subject}&body=${body}`, '_blank')
-    setSubmitted(true)
   }
 
   const handleWhatsAppDirect = () => {
@@ -183,14 +205,18 @@ export default function ContactPage() {
               {submitted ? (
                 <div className="cc-success">
                   <Icon icon="lucide:check-circle-2" width={42} />
-                  <h3>Requirement Drafted!</h3>
+                  <h3>Requirement Saved!</h3>
                   <p>
-                    Your email client is opening to send details to <strong>Shreerasoratna@gmail.com</strong>.
+                    Reference ID: <strong>{inquiryId}</strong>. Our operations desk will review your staffing details and reach out shortly.
                   </p>
                   <div className="sub-cta__btns">
                     <button type="button" onClick={handleWhatsAppDirect} className="btn-clean-primary">
                       <Icon icon="mdi:whatsapp" width={16} />
                       <span>Follow up on WhatsApp</span>
+                    </button>
+                    <button type="button" onClick={handleEmailFallback} className="btn-clean-outline">
+                      <Icon icon="lucide:mail" width={16} />
+                      <span>Send Email Copy</span>
                     </button>
                     <button type="button" onClick={() => setSubmitted(false)} className="btn-clean-outline">
                       Submit Another
@@ -199,6 +225,22 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="cc-form">
+                  {errorMsg && (
+                    <div
+                      role="alert"
+                      style={{
+                        background: '#fef2f2',
+                        border: '1px solid #fecaca',
+                        color: '#991b1b',
+                        borderRadius: '12px',
+                        padding: '10px 14px',
+                        fontSize: '0.82rem',
+                        fontWeight: 600,
+                      }}
+                    >
+                      {errorMsg}
+                    </div>
+                  )}
                   <div className="cc-form-row">
                     <div className="cc-field">
                       <label htmlFor="companyName">Company Name *</label>
@@ -344,8 +386,8 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <button type="submit" className="btn-clean-lime cc-submit">
-                    <span>Send Staffing Requirement</span>
+                  <button type="submit" className="btn-clean-lime cc-submit" disabled={submitting}>
+                    <span>{submitting ? 'Saving Requirement…' : 'Send Staffing Requirement'}</span>
                     <Icon icon="lucide:arrow-right" width={16} />
                   </button>
                 </form>

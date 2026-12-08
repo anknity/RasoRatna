@@ -1,22 +1,37 @@
 import { FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '@iconify/react'
+import { submitClientInquiry } from '../services/inquiriesService'
 import './Footer.css'
 
 export default function Footer() {
   const [quickEmail, setQuickEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
+  const [saving, setSaving] = useState(false)
 
-  const handleQuickInquiry = (e: FormEvent) => {
+  const handleQuickInquiry = async (e: FormEvent) => {
     e.preventDefault()
     if (!quickEmail.trim()) return
-    const subject = encodeURIComponent('Staffing Inquiry — SHREE RaSo RATNA')
-    const body = encodeURIComponent(
-      `Hello SHREE RaSo RATNA team,\n\nPlease share your staffing services brochure and discuss our manpower requirements.\nReply email: ${quickEmail}`
-    )
-    window.location.href = `mailto:Shreerasoratna@gmail.com?subject=${subject}&body=${body}`
-    setSubscribed(true)
-    setQuickEmail('')
+    setSaving(true)
+    try {
+      await submitClientInquiry({
+        source: 'footer-quick',
+        email: quickEmail.trim(),
+        notes: 'Requested workforce scope & deployment quotation via Footer quick connect.',
+      })
+      setSubscribed(true)
+      setQuickEmail('')
+    } catch {
+      const subject = encodeURIComponent('Staffing Inquiry — SHREE RaSo RATNA')
+      const body = encodeURIComponent(
+        `Hello SHREE RaSo RATNA team,\n\nPlease share your staffing services brochure and discuss our manpower requirements.\nReply email: ${quickEmail}`
+      )
+      window.location.href = `mailto:Shreerasoratna@gmail.com?subject=${subject}&body=${body}`
+      setSubscribed(true)
+      setQuickEmail('')
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -49,11 +64,11 @@ export default function Footer() {
                   required
                   value={quickEmail}
                   onChange={(e) => setQuickEmail(e.target.value)}
-                  placeholder={subscribed ? 'Opening email client…' : 'Work email address'}
+                  placeholder={subscribed ? 'Saved! Our coordinator will reply soon' : 'Work email address'}
                   className="site-footer__input"
                 />
-                <button type="submit" className="site-footer__submit">
-                  <span>Connect</span>
+                <button type="submit" className="site-footer__submit" disabled={saving}>
+                  <span>{saving ? 'Saving…' : 'Connect'}</span>
                   <Icon icon="lucide:arrow-right" width={14} />
                 </button>
               </form>
