@@ -228,3 +228,32 @@ export async function updateAdminInquiry(
 export async function deleteAdminInquiry(id: string): Promise<void> {
   await adminFetch(`/api/admin/inquiries/${id}`, { method: 'DELETE' })
 }
+
+export async function fetchAdminResumeBlob(
+  candidateId: string,
+  mode: 'view' | 'download'
+): Promise<{ blobUrl: string; fileName: string }> {
+  const token = getStoredAdminToken()
+  const headers: Record<string, string> = {}
+  if (token) headers.Authorization = `Bearer ${token}`
+
+  const res = await fetch(
+    `${getApiBase()}/api/admin/candidates/${encodeURIComponent(candidateId)}/resume?mode=${mode}`,
+    {
+      method: 'GET',
+      headers,
+      credentials: 'include',
+    }
+  )
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}))
+    throw new Error(err?.message || `Failed to load resume (HTTP ${res.status}).`)
+  }
+
+  const cd = res.headers.get('content-disposition') || ''
+  const fnMatch = cd.match(/filename="?([^";]+)"?/i)
+  const fileName = fnMatch?.[1] || 'resume.pdf'
+  const blob = await res.blob()
+  return { blobUrl: URL.createObjectURL(blob), fileName }
+}

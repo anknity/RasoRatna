@@ -261,10 +261,15 @@
   pointer-events: none;
 }
 
-.cr-choice-chip--selected {
+.cc-field label.cr-choice-chip--selected,
+.cr-choice-chip.cr-choice-chip--selected {
   background: #111827;
   border-color: #111827;
-  color: #ffffff;
+  color: var(--brand-lime);
+}
+
+.cr-choice-chip.cr-choice-chip--selected span:last-child {
+  color: var(--brand-lime);
 }
 
 .cr-choice-dot {

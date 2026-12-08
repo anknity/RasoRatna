@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process'
 
 const isWin = process.platform === 'win32'
-const api = spawn('node', ['server/local-server.mjs'], { stdio: 'inherit' })
+const api = spawn('node', ['--watch', 'server/local-server.mjs'], { stdio: 'inherit' })
 const vite = spawn(isWin ? 'npx.cmd' : 'npx', ['vite', '--host', '127.0.0.1', '--port', '5173'], {
   stdio: 'inherit',
   shell: isWin,

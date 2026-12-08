@@ -14,6 +14,7 @@ import {
   fetchAdminCandidates,
   fetchAdminInquiries,
   fetchAdminOverview,
+  fetchAdminResumeBlob,
   loginAdmin,
   logoutAdmin,
   updateAdminCandidate,
@@ -80,6 +81,53 @@ export default function AdminPage() {
   const [inqNotesDraft, setInqNotesDraft] = useState('')
   const [inqStatusDraft, setInqStatusDraft] = useState<InquiryStatus>('New')
   const [savingInquiry, setSavingInquiry] = useState(false)
+
+  const [resumeBusyId, setResumeBusyId] = useState('')
+  const [resumePreview, setResumePreview] = useState<{
+    candidateName: string
+    fileName: string
+    blobUrl: string
+  } | null>(null)
+
+  const closeResumePreview = () => {
+    if (resumePreview?.blobUrl) {
+      URL.revokeObjectURL(resumePreview.blobUrl)
+    }
+    setResumePreview(null)
+  }
+
+  const handleCandidateResume = async (
+    c: AdminCandidateRecord,
+    mode: 'view' | 'download'
+  ) => {
+    setResumeBusyId(`${c._id}:${mode}`)
+    setDashError('')
+    try {
+      const { blobUrl, fileName } = await fetchAdminResumeBlob(c._id, mode)
+      const resolvedName = c.documents?.resumeFileName || fileName
+      const isPdf = resolvedName.toLowerCase().endsWith('.pdf')
+      if (mode === 'view' && isPdf) {
+        if (resumePreview?.blobUrl) URL.revokeObjectURL(resumePreview.blobUrl)
+        setResumePreview({
+          candidateName: c.candidateName,
+          fileName: resolvedName,
+          blobUrl,
+        })
+      } else {
+        const a = document.createElement('a')
+        a.href = blobUrl
+        a.download = resolvedName
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000)
+      }
+    } catch (err) {
+      setDashError(err instanceof Error ? err.message : 'Unable to open candidate resume.')
+    } finally {
+      setResumeBusyId('')
+    }
+  }
 
   const loadAllDashboardData = useCallback(async () => {
     setLoading(true)
@@ -672,7 +720,12 @@ export default function AdminPage() {
                   </thead>
                   <tbody>
                     {candidates.map((c) => {
-                      const resumeUrl = c.documents?.resumeFileUrl || c.documents?.resumeLink
+                      const hasCloudFile = Boolean(
+                        c.documents?.resumeFileUrl || c.documents?.resumeCloudinaryId
+                      )
+                      const driveLink = c.documents?.resumeLink
+                      const viewBusy = resumeBusyId === `${c._id}:view`
+                      const dlBusy = resumeBusyId === `${c._id}:download`
                       return (
                         <tr key={c._id}>
                           <td>
@@ -709,15 +762,46 @@ export default function AdminPage() {
                             </span>
                           </td>
                           <td>
-                            {resumeUrl ? (
-                              <a
-                                href={resumeUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="adm-badge adm-badge--lime"
-                              >
-                                {c.documents?.resumeFileUrl ? 'Cloudinary File' : 'Drive Link'}
-                              </a>
+                            {hasCloudFile || driveLink ? (
+                              <div className="adm-resume-cell">
+                                {hasCloudFile && (
+                                  <>
+                                    <span className="adm-cell-sub" style={{ marginTop: 0 }}>
+                                      {c.documents?.resumeFileName || 'Uploaded Resume'}
+                                    </span>
+                                    <div className="adm-row-actions">
+                                      <button
+                                        type="button"
+                                        className="adm-row-btn"
+                                        disabled={viewBusy || dlBusy}
+                                        onClick={() => handleCandidateResume(c, 'view')}
+                                      >
+                                        <Icon icon="lucide:eye" width={13} />
+                                        <span>{viewBusy ? 'Opening…' : 'View'}</span>
+                                      </button>
+                                      <button
+                                        type="button"
+                                        className="adm-row-btn adm-row-btn--lime"
+                                        disabled={viewBusy || dlBusy}
+                                        onClick={() => handleCandidateResume(c, 'download')}
+                                      >
+                                        <Icon icon="lucide:download" width={13} />
+                                        <span>{dlBusy ? 'Saving…' : 'Download'}</span>
+                                      </button>
+                                    </div>
+                                  </>
+                                )}
+                                {driveLink && (
+                                  <a
+                                    href={driveLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="adm-badge adm-badge--lime"
+                                  >
+                                    Open Link ↗
+                                  </a>
+                                )}
+                              </div>
                             ) : (
                               <span className="adm-cell-sub">None</span>
                             )}
@@ -1004,36 +1088,47 @@ export default function AdminPage() {
                 </div>
                 <div className="adm-detail-box adm-detail-box--full">
                   <span>Resume / Documents</span>
-                  <strong>
-                    {selectedCandidate.documents?.resumeFileUrl ? (
-                      <a
-                        href={selectedCandidate.documents.resumeFileUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ color: '#1d4ed8', textDecoration: 'underline' }}
-                      >
-                        Open Cloudinary File ({selectedCandidate.documents.resumeFileName || 'Resume'})
-                      </a>
-                    ) : null}
-                    {selectedCandidate.documents?.resumeFileUrl &&
-                    selectedCandidate.documents?.resumeLink
-                      ? ' · '
-                      : null}
-                    {selectedCandidate.documents?.resumeLink ? (
+                  <div className="adm-row-actions" style={{ marginTop: 6, flexWrap: 'wrap' }}>
+                    {(selectedCandidate.documents?.resumeFileUrl ||
+                      selectedCandidate.documents?.resumeCloudinaryId) && (
+                      <>
+                        <button
+                          type="button"
+                          className="adm-row-btn"
+                          onClick={() => handleCandidateResume(selectedCandidate, 'view')}
+                        >
+                          <Icon icon="lucide:eye" width={14} />
+                          <span>
+                            View ({selectedCandidate.documents?.resumeFileName || 'Resume'})
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          className="adm-row-btn adm-row-btn--lime"
+                          onClick={() => handleCandidateResume(selectedCandidate, 'download')}
+                        >
+                          <Icon icon="lucide:download" width={14} />
+                          <span>Download</span>
+                        </button>
+                      </>
+                    )}
+                    {selectedCandidate.documents?.resumeLink && (
                       <a
                         href={selectedCandidate.documents.resumeLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ color: '#1d4ed8', textDecoration: 'underline' }}
+                        className="adm-row-btn"
                       >
-                        Open Resume Link
+                        <Icon icon="lucide:external-link" width={14} />
+                        <span>Open Resume Link</span>
                       </a>
-                    ) : null}
+                    )}
                     {!selectedCandidate.documents?.resumeFileUrl &&
-                    !selectedCandidate.documents?.resumeLink
-                      ? 'No file or link uploaded'
-                      : null}
-                  </strong>
+                      !selectedCandidate.documents?.resumeCloudinaryId &&
+                      !selectedCandidate.documents?.resumeLink && (
+                        <strong>No file or link uploaded</strong>
+                      )}
+                  </div>
                 </div>
                 {selectedCandidate.dataRightsNote && (
                   <div className="adm-detail-box adm-detail-box--full">
@@ -1212,6 +1307,54 @@ export default function AdminPage() {
               >
                 {savingInquiry ? 'Saving…' : 'Save Updates'}
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* INLINE PDF RESUME VIEWER MODAL */}
+      {resumePreview && (
+        <div
+          className="adm-modal-backdrop"
+          style={{ zIndex: 250 }}
+          role="dialog"
+          aria-modal="true"
+          onClick={closeResumePreview}
+        >
+          <div className="adm-modal adm-modal--viewer" onClick={(e) => e.stopPropagation()}>
+            <div className="adm-modal-head">
+              <div>
+                <strong>{resumePreview.candidateName} — Resume Preview</strong>
+                <span>{resumePreview.fileName}</span>
+              </div>
+              <div className="adm-row-actions">
+                <a
+                  href={resumePreview.blobUrl}
+                  download={resumePreview.fileName}
+                  className="adm-icon-btn"
+                >
+                  <Icon icon="lucide:download" width={14} />
+                  <span>Download</span>
+                </a>
+                <a
+                  href={resumePreview.blobUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="adm-icon-btn"
+                >
+                  <Icon icon="lucide:external-link" width={14} />
+                  <span>New Tab</span>
+                </a>
+                <button type="button" className="adm-icon-btn" onClick={closeResumePreview}>
+                  <Icon icon="lucide:x" width={16} />
+                </button>
+              </div>
+            </div>
+            <div className="adm-viewer-body">
+              <iframe
+                src={resumePreview.blobUrl}
+                title={`Resume preview for ${resumePreview.candidateName}`}
+                className="adm-viewer-frame"
+              />
             </div>
           </div>
         </div>

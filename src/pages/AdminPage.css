@@ -551,6 +551,42 @@
   background: #f9fafb;
 }
 
+.adm-row-btn--lime {
+  background: #f4fce8;
+  border-color: #9bde4a;
+  color: #111827;
+}
+
+.adm-row-btn--lime:hover {
+  background: var(--brand-lime);
+  border-color: var(--brand-lime);
+}
+
+.adm-resume-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.adm-modal--viewer {
+  max-width: 920px;
+  height: 86vh;
+}
+
+.adm-viewer-body {
+  flex: 1;
+  min-height: 0;
+  background: #1f2937;
+}
+
+.adm-viewer-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
 .adm-row-btn--danger {
   color: #b91c1c;
 }

@@ -53,6 +53,7 @@ export default function CareersPage() {
   const [submitting, setSubmitting] = useState(false)
   const [uploadingResume, setUploadingResume] = useState(false)
   const [resumeError, setResumeError] = useState('')
+  const [resumeLocalPreviewUrl, setResumeLocalPreviewUrl] = useState('')
   const [result, setResult] = useState<RegistrationSubmitResult | null>(null)
 
   const requiredChecksCompleted = useMemo(() => {
@@ -220,6 +221,8 @@ export default function CareersPage() {
     setUploadingResume(true)
     try {
       const up = await uploadResumeFile(file)
+      if (resumeLocalPreviewUrl) URL.revokeObjectURL(resumeLocalPreviewUrl)
+      setResumeLocalPreviewUrl(URL.createObjectURL(file))
       setForm((prev) => ({
         ...prev,
         resumeFileUrl: up.url,
@@ -253,6 +256,10 @@ export default function CareersPage() {
   }
 
   const handleReset = () => {
+    if (resumeLocalPreviewUrl) {
+      URL.revokeObjectURL(resumeLocalPreviewUrl)
+      setResumeLocalPreviewUrl('')
+    }
     setForm(INITIAL_JOB_SEEKER_FORM)
     setErrors({})
     setResult(null)
@@ -1069,25 +1076,31 @@ export default function CareersPage() {
                             </div>
                           </div>
                           <div className="cr-uploaded-actions">
-                            <a
-                              href={form.resumeFileUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="cr-upload-link"
-                            >
-                              View File
-                            </a>
+                            {resumeLocalPreviewUrl && (
+                              <a
+                                href={resumeLocalPreviewUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="cr-upload-link"
+                              >
+                                View File
+                              </a>
+                            )}
                             <button
                               type="button"
                               className="cr-upload-remove"
-                              onClick={() =>
+                              onClick={() => {
+                                if (resumeLocalPreviewUrl) {
+                                  URL.revokeObjectURL(resumeLocalPreviewUrl)
+                                  setResumeLocalPreviewUrl('')
+                                }
                                 setForm((prev) => ({
                                   ...prev,
                                   resumeFileUrl: '',
                                   resumeFileName: '',
                                   resumeCloudinaryId: '',
                                 }))
-                              }
+                              }}
                             >
                               Remove
                             </button>

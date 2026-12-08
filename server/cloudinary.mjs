@@ -120,3 +120,63 @@ export async function uploadResumeToCloudinary({ filename, mimeType, base64 }) {
     bytes: Number(data.bytes || buffer.length),
   }
 }
+
+export function extractPublicIdFromUrl(url) {
+  const m = String(url || '').match(/\/raw\/upload\/(?:v\d+\/)?(.+)$/)
+  return m ? decodeURIComponent(m[1]) : ''
+}
+
+function mimeForFileName(fileName) {
+  const ext = String(fileName || '')
+    .split('.')
+    .pop()
+    ?.toLowerCase()
+  if (ext === 'pdf') return 'application/pdf'
+  if (ext === 'doc') return 'application/msword'
+  if (ext === 'docx') {
+    return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+  }
+  return 'application/octet-stream'
+}
+
+export async function downloadSignedCloudinaryFile(publicId, fileName = 'resume.pdf') {
+  if (!isCloudinaryConfigured()) {
+    const err = new Error('Cloudinary credentials are not configured.')
+    err.statusCode = 503
+    throw err
+  }
+  if (!publicId) {
+    const err = new Error('Resume Cloudinary ID is missing.')
+    err.statusCode = 404
+    throw err
+  }
+
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME.trim()
+  const apiKey = process.env.CLOUDINARY_API_KEY.trim()
+  const apiSecret = process.env.CLOUDINARY_API_SECRET.trim()
+  const ts = Math.floor(Date.now() / 1000)
+
+  const paramsToSign = `attachment=false&public_id=${publicId}&timestamp=${ts}&type=upload`
+  const signature = crypto.createHash('sha1').update(`${paramsToSign}${apiSecret}`).digest('hex')
+  const dlUrl =
+    `https://api.cloudinary.com/v1_1/${cloudName}/raw/download` +
+    `?api_key=${encodeURIComponent(apiKey)}` +
+    `&attachment=false` +
+    `&public_id=${encodeURIComponent(publicId)}` +
+    `&signature=${signature}` +
+    `&timestamp=${ts}` +
+    `&type=upload`
+
+  const resp = await fetch(dlUrl)
+  if (!resp.ok) {
+    const err = new Error(`Failed to fetch resume from Cloudinary (${resp.status}).`)
+    err.statusCode = resp.status === 404 ? 404 : 502
+    throw err
+  }
+
+  const buffer = Buffer.from(await resp.arrayBuffer())
+  const respType = resp.headers.get('content-type') || ''
+  const mimeType =
+    respType && !respType.includes('octet-stream') ? respType : mimeForFileName(fileName || publicId)
+  return { buffer, mimeType }
+}

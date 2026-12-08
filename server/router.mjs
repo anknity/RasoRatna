@@ -7,7 +7,12 @@ import {
   getAdminSession,
   verifyAdminCredentials,
 } from './auth.mjs'
-import { isCloudinaryConfigured, uploadResumeToCloudinary } from './cloudinary.mjs'
+import {
+  downloadSignedCloudinaryFile,
+  extractPublicIdFromUrl,
+  isCloudinaryConfigured,
+  uploadResumeToCloudinary,
+} from './cloudinary.mjs'
 import { getDb } from './db.mjs'
 
 const CANDIDATE_STATUSES = new Set([
@@ -362,6 +367,39 @@ export async function handleApiRequest(req) {
         }
         const rows = await candidatesCol.find(filter).sort({ registrationDate: -1 }).limit(500).toArray()
         return json({ ok: true, candidates: rows.map(serializeDoc) })
+      }
+
+      // Candidate Resume View / Download Proxy (Cloudinary Signed Download)
+      const candResumeMatch = path.match(/^\/api\/admin\/candidates\/([^/]+)\/resume$/)
+      if (candResumeMatch && method === 'GET') {
+        const id = decodeURIComponent(candResumeMatch[1])
+        if (!ObjectId.isValid(id)) {
+          return json({ message: 'Invalid candidate ID.' }, 400)
+        }
+        const candidate = await candidatesCol.findOne({ _id: new ObjectId(id) })
+        if (!candidate) return json({ message: 'Candidate not found.' }, 404)
+
+        const docs = candidate.documents || {}
+        const publicId = docs.resumeCloudinaryId || extractPublicIdFromUrl(docs.resumeFileUrl)
+        if (!publicId) {
+          return json({ message: 'No Cloudinary resume file found for this candidate.' }, 404)
+        }
+
+        const safeName = String(docs.resumeFileName || publicId.split('/').pop() || 'resume.pdf').replace(
+          /[^a-zA-Z0-9._-]/g,
+          '_'
+        )
+        const mode = searchParams.get('mode') === 'download' ? 'attachment' : 'inline'
+        const { buffer, mimeType } = await downloadSignedCloudinaryFile(publicId, safeName)
+
+        return new Response(buffer, {
+          status: 200,
+          headers: {
+            'Content-Type': mimeType,
+            'Content-Disposition': `${mode}; filename="${safeName}"`,
+            'Cache-Control': 'no-store',
+          },
+        })
       }
 
       // Candidate Update / Delete
