@@ -8,6 +8,7 @@ import ServicesPage from './pages/ServicesPage'
 import SectorsPage from './pages/SectorsPage'
 import AboutPage from './pages/AboutPage'
 import WhyUsPage from './pages/WhyUsPage'
+import CareersPage from './pages/CareersPage'
 import ContactPage from './pages/ContactPage'
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
             <Route path="/sectors" element={<SectorsPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/why-us" element={<WhyUsPage />} />
+            <Route path="/careers" element={<CareersPage />} />
             <Route path="/contact" element={<ContactPage />} />
             {/* Fallback */}
             <Route path="*" element={<HomePage />} />

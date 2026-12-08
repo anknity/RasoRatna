@@ -7,7 +7,7 @@ import './Navbar.css'
 const navLinks = [
   { label: 'Home', path: '/' },
   { label: 'Services', path: '/services' },
-  { label: 'Sectors', path: '/sectors' },
+  { label: 'Careers', path: '/careers' },
   { label: 'About Us', path: '/about' },
   { label: 'Why Us', path: '/why-us' },
 ]

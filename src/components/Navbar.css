@@ -143,7 +143,13 @@
   margin-top: 6px;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1040px) {
+  .nav-menu {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
   .nav-menu,
   .nav-actions .btn-nav-contact {
     display: none;

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Icon } from '@iconify/react'
 import './PageHeader.css'
 
-export type PageHeaderVariant = 'services' | 'sectors' | 'about' | 'why-us' | 'contact'
+export type PageHeaderVariant = 'services' | 'sectors' | 'about' | 'why-us' | 'careers' | 'contact'
 
 interface PageHeaderProps {
   variant: PageHeaderVariant

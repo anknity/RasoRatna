@@ -79,6 +79,7 @@ export default function Footer() {
               <Link to="/services">Services</Link>
               <Link to="/sectors">Sectors</Link>
               <Link to="/about">About</Link>
+              <Link to="/careers">Careers</Link>
               <a
                 href="https://wa.me/919870418329"
                 target="_blank"
