@@ -27,6 +27,9 @@ import '../components/Contact.css'
 import './Pages.css'
 import './CareersPage.css'
 
+const CAREERS_HELPDESK_PHONE_DIGITS = '918299122920'
+const CAREERS_HELPDESK_PHONE_DISPLAY = '+91-8299122920'
+
 type FormErrors = Partial<Record<keyof JobSeekerFormState | 'form', string>>
 
 function toggleArrayItem(list: string[], value: string): string[] {
@@ -241,7 +244,7 @@ export default function CareersPage() {
   const handleShareWhatsApp = () => {
     if (!result) return
     window.open(
-      `https://wa.me/919870418329?text=${encodeURIComponent(buildShareText(result))}`,
+      `https://wa.me/${CAREERS_HELPDESK_PHONE_DIGITS}?text=${encodeURIComponent(buildShareText(result))}`,
       '_blank'
     )
   }
@@ -296,7 +299,7 @@ export default function CareersPage() {
               </div>
               <div className="cph-meta-box">
                 <span>Candidate Helpdesk</span>
-                <strong>+91-9870418329</strong>
+                <strong>{CAREERS_HELPDESK_PHONE_DISPLAY}</strong>
               </div>
             </div>
           </div>
@@ -1216,7 +1219,7 @@ export default function CareersPage() {
                         rows={2}
                         value={form.dataRightsNote}
                         onChange={(e) => updateField('dataRightsNote', e.target.value)}
-                        placeholder="Optional: Note any data correction preference or call/contact timing note. You can also request correction, withdrawal, or deletion anytime via +91-9870418329 or Shreerasoratna@gmail.com."
+                        placeholder={`Optional: Note any data correction preference or call/contact timing note. You can also request correction, withdrawal, or deletion anytime via ${CAREERS_HELPDESK_PHONE_DISPLAY} or Shreerasoratna@gmail.com.`}
                       />
                     </div>
                   </section>
@@ -1295,22 +1298,22 @@ export default function CareersPage() {
                 Request correction, withdraw consent, ask for deletion, or get assistance completing your registration:
               </p>
               <div className="cr-aside-links">
-                <a href="tel:+919870418329" className="cph-contact-btn">
+                <a href={`tel:+${CAREERS_HELPDESK_PHONE_DIGITS}`} className="cph-contact-btn">
                   <div>
                     <span>Call Helpdesk</span>
-                    <strong>+91-9870418329</strong>
+                    <strong>{CAREERS_HELPDESK_PHONE_DISPLAY}</strong>
                   </div>
                   <Icon icon="lucide:phone" width={16} />
                 </a>
                 <a
-                  href="https://wa.me/919870418329"
+                  href={`https://wa.me/${CAREERS_HELPDESK_PHONE_DIGITS}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="cph-contact-btn"
                 >
                   <div>
                     <span>WhatsApp Desk</span>
-                    <strong>Message +91-9870418329</strong>
+                    <strong>Message {CAREERS_HELPDESK_PHONE_DISPLAY}</strong>
                   </div>
                   <Icon icon="mdi:whatsapp" width={18} />
                 </a>
